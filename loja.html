@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills do Hatchi · Loja</title>
+<meta name="description" content="Skills para os agentes do Hatchi: fotos de produto, mídia paga, marketplace, conteúdo, dados e sistemas. Compra única de R$ 5 a R$ 15.">
+<link rel="canonical" href="https://hatchi.com.br/loja">
+<meta name="theme-color" content="#0B2A2E">
+<link rel="icon" href="/brand/hatchi-simbolo-abismo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Hatchi, início"><img class="horizontal" src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="131" height="28"><img class="simbolo" src="/brand/hatchi-simbolo-abismo.svg" alt="Hatchi" width="27" height="28"></a>
+    <nav aria-label="Principal">
+      <a class="link" href="/loja" aria-current="page">Skills</a>
+      <a class="btn btn-escuro btn-pequeno" href="/comecar">Começar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="secao">
+    <div class="wrap">
+      <div class="titulo">
+        <h1>Skills</h1>
+        <p class="mudo">Métodos prontos que os seus agentes passam a seguir. Compra única, sem mensalidade, e as atualizações chegam sozinhas.</p>
+      </div>
+      <div id="aviso" class="aviso" hidden></div>
+
+      <div class="chips" role="group" aria-label="Filtrar por área" id="filtros"></div>
+      <div class="grade grade-3" id="lista" aria-live="polite"><p class="carregando">Carregando skills…</p></div>
+
+      <div class="separador">Kits com desconto</div>
+      <h2 class="sr">Kits</h2>
+      <div class="grade grade-3" id="kits"></div>
+
+      <div class="separador">Incluídas no plano</div>
+      <h2 class="sr">Skills incluídas no plano</h2>
+      <p class="mudo">Sem custo para quem assina. Feitas a partir de trabalhos abertos de outros autores, com o crédito de cada um.</p>
+      <details class="recolhe" id="incluidas-caixa">
+        <summary class="btn btn-linha btn-bloco" id="incluidas-resumo">Ver as skills incluídas</summary>
+        <div class="grade grade-3 mt-16" id="incluidas"></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<div class="carrinho" id="carrinho" hidden>
+  <div class="wrap">
+    <div><strong id="carrinho-qtd">0 skills</strong><div class="pequeno" id="carrinho-total">R$ 0,00</div></div>
+    <button class="btn btn-destaque" id="pagar" type="button">Comprar</button>
+  </div>
+</div>
+
+<footer class="rodape">
+  <div class="wrap">
+    <img src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="94" height="20">
+    <span>Pagamento pela Stripe, com cartão ou Pix.</span>
+  </div>
+</footer>
+<script type="module" src="/assets/loja.js"></script>
+</body>
+</html>
