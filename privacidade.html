@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://lista.hatchi.com.br; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacidade · Hatchi</title>
+<meta name="theme-color" content="#F1F7F6">
+<link rel="icon" href="/brand/hatchi-simbolo-abismo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Hatchi, início"><img class="horizontal" src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="131" height="28"><img class="simbolo" src="/brand/hatchi-simbolo-abismo.svg" alt="Hatchi" width="27" height="28"></a>
+    <nav aria-label="Principal"><a class="link" href="/loja">Skills</a></nav>
+  </div>
+</header>
+<main class="texto wrap">
+  <h1>Privacidade</h1>
+  <p>Esta página explica o que o site do Hatchi faz com os seus dados. O responsável é a Tamura Labs.</p>
+  <h2>O que guardamos</h2>
+  <p>Quando você entra na lista de acesso, guardamos o seu e-mail, a data e em qual formulário do site você se cadastrou. Este site não usa cookies de anúncio nem de análise.</p>
+  <h2>Para que usamos</h2>
+  <p>Para avisar você sobre a abertura do cadastro do Hatchi. Não vendemos o seu e-mail nem o usamos para outra finalidade.</p>
+  <h2>Onde fica e por quanto tempo</h2>
+  <p>A lista fica num banco de dados da Cloudflare, que pode processar os dados fora do Brasil. O seu e-mail é apagado quando você pede.</p>
+  <h2>Apagar o meu e-mail</h2>
+  <form class="lista" data-lista="sair" novalidate>
+    <label for="email-sair">E-mail que você cadastrou</label>
+    <div class="linha-form"><input id="email-sair" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="recado-sair">
+    <button class="btn btn-destaque" type="submit">Apagar</button></div>
+    <input class="mel" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="recado" id="recado-sair" role="status"></p>
+  </form>
+  <p class="mudo pequeno">Atualizado em 16/12/2026.</p>
+</main>
+<script type="module" src="/assets/lista.js"></script>
+</body>
+</html>

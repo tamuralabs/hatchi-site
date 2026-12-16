@@ -8,21 +8,20 @@ const reduzido = matchMedia('(prefers-reduced-motion: reduce)'), celular = match
 const RAD = Math.PI / 180, VOLTA = 48; // segundos por volta
 
 const ICONES = {
-  imagem: 'M2 3h12v10H2zM2 11l4-4 3 3 2-2 3 3', campanha: 'M2 6v4h3l6 3V3L5 6zM13.5 6.5v3', loja: 'M2 6l1-3h10l1 3zM3 6v7h10V6',
-  video: 'M2 3h12v10H2zM7 6v4l3-2z', site: 'M2 3h12v10H2zM2 6h12', email: 'M2 4h12v8H2zM2 4l6 5 6-5',
+  conversa: 'M2 3h12v8H7l-3 3v-3H2z', projeto: 'M2 4h4l1.5 2H14v7H2z', codigo: 'M5 4L1.5 8L5 12M11 4l3.500 4L11 12M9 3L7 13',
+  memoria: 'M3 3h10v10H3zM6 6h4v4H6zM6 1v2M10 1v2M6 13v2M10 13v2M1 6h2M1 10h2M13 6h2M13 10h2', brilho: 'M8 1.500L9.700 6.300L14.500 8L9.700 9.700L8 14.500L6.300 9.700L1.500 8L6.300 6.300z', ligar: 'M6 2v4M10 2v4M4 6h8v2a4 4 0 0 1-8 0zM8 12v3',
 };
 const CARTOES = [
-  { icone: 'imagem', titulo: 'Imagens', texto: '3 fotos conferidas' }, { icone: 'campanha', titulo: 'Campanhas', texto: 'Criada e pausada' },
-  { icone: 'loja', titulo: 'Loja', texto: 'Estoque conferido' }, { icone: 'video', titulo: 'Vídeos', texto: 'Corte legendado' },
-  { icone: 'site', titulo: 'Sites', texto: 'Publicado e testado' }, { icone: 'email', titulo: 'E-mails', texto: 'Rascunho pronto' },
+  { icone: 'conversa', titulo: 'Claude', texto: 'Suas contas' }, { icone: 'projeto', titulo: 'Projetos', texto: 'Cada um separado' },
+  { icone: 'codigo', titulo: 'ChatGPT', texto: 'Pelo Codex' }, { icone: 'memoria', titulo: 'Memória', texto: 'Segue na troca' },
+  { icone: 'brilho', titulo: 'Gemini', texto: 'Pelo login Google' }, { icone: 'ligar', titulo: 'Conectores', texto: 'Gmail, Drive, GitHub' },
 ];
 
 // Medidas no estágio lógico (1440 ou 390 de largura); ang e arco em graus, y e alt em px. tako: esquerda, topo, largura.
 // letra: título, texto, ícone, recuo, vão. No celular só os cartões, maiores em relação ao anel, para o texto ser lido.
 const GRANDE = { l: 1440, a: 620, x: 720, y: 322, raio: 400, longe: 1800, canto: 16, tako: [508, 56, 424], letra: [18, 13, 38, 16, 12], paineis: [
   ...CARTOES.map((c, i) => ({ ...c, ang: i * 60, arco: 33, y: [0, -16, 8, -8, 12, -12][i], alt: 88 })),
-  ...[1, 3, 2].map((foto, i) => ({ foto, ang: 30 + i * 120, arco: 14, y: 0, alt: 84 })),
-  ...[90, 210, 330].map((ang) => ({ ang, arco: 12, y: 4, alt: 70 })),
+  ...[30, 90, 150, 210, 270, 330].map((ang) => ({ ang, arco: 12, y: 4, alt: 70 })),
 ] };
 const PEQUENO = { l: 390, a: 356, x: 195, y: 186, raio: 214, longe: 1100, canto: 14, tako: [70, 22, 250], letra: [15.5, 12, 34, 12, 10],
   paineis: CARTOES.map((c, i) => ({ ...c, ang: i * 60, arco: 50, y: [0, -8, 6, -6, 8, -4][i], alt: 72 })) };
@@ -117,7 +116,6 @@ function desenharFolha(m, q) {
     x.save(); x.translate(r.x, r.y); x.beginPath(); x.roundRect(0, 0, r.l, r.a, m.canto); x.clip();
     for (const [k, cor] of p.titulo ? [[0, '#fff'], [.55, '#fafdfd'], [1, '#edf5f4']] : [[0, '#e4f0ef'], [.5, '#f7fbfb'], [1, '#d9e9e8']]) g.addColorStop(k, cor);
     x.fillStyle = g; x.fillRect(0, 0, r.l, r.a);
-    if (p.foto) { const f = fotos[p.foto - 1], e = Math.max(r.l / f.width, r.a / f.height); x.drawImage(f, (r.l - f.width * e) / 2, (r.a - f.height * e) / 2, f.width * e, f.height * e); }
     if (p.titulo) {
       x.fillStyle = '#0B2A2E'; x.beginPath(); x.roundRect(recuo, meio - ic / 2, ic, ic, 11); x.fill();
       x.save(); x.translate(recuo + ic / 2 - 9, meio - 9); x.scale(1.125, 1.125); x.strokeStyle = '#F1F7F6'; x.lineWidth = 1.4; x.lineJoin = x.lineCap = 'round'; x.stroke(new Path2D(ICONES[p.icone])); x.restore();
@@ -125,13 +123,13 @@ function desenharFolha(m, q) {
       x.fillStyle = '#0B2A2E'; x.font = `800 ${f1}px Manrope, Arial`; x.letterSpacing = -.02 * f1 + 'px'; x.fillText(p.titulo, tx, meio - 2);
       x.fillStyle = '#4F6568'; x.font = `400 ${f2}px Manrope, Arial`; x.letterSpacing = '0px'; x.fillText(p.texto, tx, meio + f2 + 2);
     }
-    if (!p.foto) { x.beginPath(); x.roundRect(.5, .5, r.l - 1, r.a - 1, m.canto - .5); x.strokeStyle = '#cfe0df'; x.stroke(); }
+    x.beginPath(); x.roundRect(.5, .5, r.l - 1, r.a - 1, m.canto - .5); x.strokeStyle = '#cfe0df'; x.stroke();
     x.restore();
   });
   return { c, uv: lugar.map((r) => [r.x / larg, r.y / alt, r.l / larg, r.a / alt]) };
 }
 
-let gl = null, tela = null, rec = null, m = GRANDE, fotos = [], olhos = null, nitidez = Math.min(devicePixelRatio || 1, 2.5);
+let gl = null, tela = null, rec = null, m = GRANDE, olhos = null, nitidez = Math.min(devicePixelRatio || 1, 2.5);
 let angulo = 0, abertura = reduzido.matches ? 1 : 0, tempo = 0, olha = [0, 0], alvo = [0, 0], piscaEm = 2.4;
 
 function montar() {
@@ -247,7 +245,7 @@ async function ligar() {
   const c = document.createElement('canvas'), ctx = c.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
   if (!ctx) return;
   const letras = ['400', '800'].map((p) => document.fonts.load(`${p} 16px Manrope`));
-  [olhos, ...fotos] = await Promise.all(['tako-olhos', 'frasco-1', 'frasco-2', 'frasco-3'].map((n) => imagem(`/img/${n}.webp`)));
+  olhos = await imagem('/img/tako-olhos.webp');
   await Promise.all([tako.decode(), ...letras]);
   c.className = 'tela'; tela = c; gl = ctx; iniciar(); desenhar();
   c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); palco.classList.remove('vivo'); cancelAnimationFrame(quadro); quadro = 0; rec = null; });

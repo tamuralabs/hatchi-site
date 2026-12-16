@@ -219,3 +219,17 @@ fieldset.opcoes { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
 .painel.com-tako-acima { text-align: center; }
 .com-tako-acima > img { width: min(72%, 300px); height: auto; margin: 0 auto 24px; }
 @media (max-width: 639px) { .titulo.com-tako { grid-template-columns: 1fr 112px; gap: 12px; } .com-tako img { grid-row: 1; } .com-tako p { grid-column: 1 / -1; font-size: 1.0625rem; } .secao { padding: 28px 0 56px; } }
+
+/* Lista de acesso */
+.lista { position: relative; z-index: 3; width: 100%; margin: 24px 0 0; }
+.linha-form { display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: #FFF; box-shadow: inset 0 0 0 1.5px #4F6568; }
+.linha-form:focus-within { box-shadow: inset 0 0 0 2px #0B2A2E; }
+.linha-form input { flex: 1; min-width: 0; height: 50px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: #0B2A2E; font: 400 17px Manrope, Arial, sans-serif; outline: 0; }
+.linha-form input::placeholder { color: #4F6568; opacity: 1; }
+.linha-form .btn { min-height: 50px; border: 0; font-family: inherit; cursor: pointer; white-space: nowrap; }
+.mel { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lista .recado { margin: 12px 0 0; font-size: 16px; font-weight: 600; } .lista .recado:empty { display: none; }
+.com-erro .recado { color: #B3261E; } .com-erro .linha-form { box-shadow: inset 0 0 0 2px #B3261E; }
+.lista .dica { margin: 12px 0 0; font-size: 14.5px; color: #4F6568; }
+.feito .linha-form, .feito .dica { display: none; }
+.texto { max-width: 720px; padding: 48px 0 96px; } .texto h2 { margin-top: 40px; font-size: 1.5rem; } .texto .lista label { display: block; margin-bottom: 8px; font-weight: 600; } .texto .lista { margin-bottom: 40px; }

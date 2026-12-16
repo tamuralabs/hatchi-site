@@ -2,14 +2,18 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://lista.hatchi.com.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hatchi · Agentes de IA que fazem o trabalho da sua empresa</title>
-<meta name="description" content="Converse pelo celular e os agentes do Hatchi escrevem, criam imagens, sobem campanhas e mexem nos seus sistemas, num servidor que é seu.">
+<title>Hatchi · O sistema operacional das suas IAs</title>
+<meta name="description" content="Conecte suas contas de Claude, ChatGPT e Gemini num lugar só. Troque de IA no meio da conversa sem perder o contexto, com cada projeto separado.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hatchi.com.br/">
-<meta property="og:title" content="Hatchi · Agentes de IA que fazem o trabalho da sua empresa">
-<meta property="og:description" content="Converse pelo celular e os agentes do Hatchi escrevem, criam imagens, sobem campanhas e mexem nos seus sistemas, num servidor que é seu.">
+<meta property="og:title" content="Hatchi · O sistema operacional das suas IAs">
+<meta property="og:description" content="Conecte suas contas de Claude, ChatGPT e Gemini num lugar só. Troque de IA no meio da conversa sem perder o contexto, com cada projeto separado.">
+<meta property="og:image" content="https://hatchi.com.br/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://hatchi.com.br/">
 <meta name="theme-color" content="#F1F7F6">
 <meta name="color-scheme" content="light">
@@ -22,27 +26,30 @@
 <header class="topo">
   <a class="logo" href="/" aria-label="Hatchi, início"><img src="/brand/hatchi-horizontal.svg" alt="" width="122" height="26"></a>
   <nav class="menu" aria-label="Principal">
-    <a href="#como-funciona">Como funciona</a>
-    <a href="#o-que-faz">O que faz</a>
-    <a href="/loja">Skills</a>
+    <a href="#troca">Troca de IA</a>
+    <a href="#projetos">Projetos</a>
     <a href="#preco">Preço</a>
+    <a href="#duvidas">Dúvidas</a>
   </nav>
-  <a class="btn escuro" href="/comecar">Criar minha conta</a>
+  <a class="btn escuro" href="#acesso">Quero acesso</a>
 </header>
 
 <main id="conteudo">
   <section class="hero">
-    <h1><span>Peça pelo celular.</span> <span class="l2">O Hatchi faz.</span></h1>
-    <p class="sub">Agentes de IA que escrevem, criam imagens, sobem campanhas e cuidam da loja. Eles executam até o fim e só param para pedir a sua aprovação.</p>
-    <div class="acoes">
-      <a class="btn escuro" href="/comecar">Criar minha conta</a>
-      <a class="btn claro" href="#como-funciona">Ver como funciona</a>
-    </div>
+    <h1><span>Todas as suas IAs.</span> <span class="l2">Um sistema só.</span></h1>
+    <p class="sub">O Hatchi é o sistema operacional das suas IAs. Conecte Claude, ChatGPT e Gemini e troque de um para outro no meio da conversa, sem perder o contexto.</p>
+    <form class="lista" data-lista="topo" novalidate>
+      <div class="linha-form"><input id="email-topo" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required maxlength="254" aria-describedby="recado-topo">
+      <button class="btn escuro" type="submit">Quero acesso</button></div>
+      <input class="mel" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="recado" id="recado-topo" role="status"></p>
+      <p class="dica">O cadastro abre em breve e você recebe o aviso por e-mail. Sem cartão. <a href="/privacidade">Privacidade</a></p>
+    </form>
 
     <div class="palco" id="palco">
       <ul class="sr">
-        <li>Imagens: 3 fotos conferidas</li><li>Campanhas: criada e pausada</li><li>Loja: estoque conferido</li>
-        <li>Vídeos: corte legendado</li><li>Sites: publicado e testado</li><li>E-mails: rascunho pronto</li>
+        <li>Claude: quantas contas quiser</li><li>Projetos: cada um separado</li><li>ChatGPT: pelo Codex</li>
+        <li>Memória: segue na troca</li><li>Gemini: pelo login Google</li><li>Conectores: Gmail, Drive, GitHub</li>
       </ul>
       <div class="estagio" aria-hidden="true">
         <svg class="linhas" viewBox="0 0 1440 620" fill="none">
@@ -53,14 +60,14 @@
         </div>
       </div>
       <div class="solto esq"><div class="boia">
-        <span class="onda" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
-        <strong>Você pede por texto ou áudio.</strong>
-        <p>Do jeito que falaria com a sua equipe.</p>
+        <span class="espera">Claude no limite</span>
+        <strong>O trabalho não para.</strong>
+        <p>A próxima conta assume na mesma conversa.</p>
       </div></div>
       <div class="solto dir"><div class="boia">
-        <span class="espera">Aguardando você</span>
-        <strong>Nada publica sem o seu ok.</strong>
-        <p>O cartão mostra a ação exata.</p>
+        <span class="espera ok">Agora com o Codex</span>
+        <strong>O histórico foi junto.</strong>
+        <p>Você não explica tudo de novo.</p>
       </div></div>
       <button class="pausa" id="pausa" type="button" aria-label="Pausar animação">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path class="p" d="M5.5 3.5v9M10.5 3.5v9"/><path class="t" d="M5.5 3.5l7 4.5-7 4.5z"/></svg>
@@ -68,106 +75,120 @@
     </div>
   </section>
 
-  <section class="secao" id="como-funciona">
-    <div class="titulo"><h2>Do cadastro ao primeiro pedido, sem sair daqui</h2>
-      <p>Você não precisa saber o que é um servidor. O Hatchi contrata, instala e configura tudo.</p></div>
-    <ol class="passos">
-      <li><span class="n" aria-hidden="true">1</span><h3>Crie a conta e assine</h3><p>Cadastro com e-mail e assinatura mensal. Cancela quando quiser.</p>
-        <div class="ficha" aria-hidden="true"><div><span>Plano Hatchi</span><b class="ok">Ativo</b></div><div><span>Pagamento</span><span>Cartão ou Pix</span></div></div></li>
-      <li><span class="n" aria-hidden="true">2</span><h3>Contrate o servidor aqui dentro</h3><p>Escolha o plano da Hostinger e confirme o preço. O servidor fica na sua conta, no seu nome.</p>
-        <div class="ficha" aria-hidden="true"><div><span>VPS em São Paulo</span><b>Criando</b></div><div class="prog"><i></i></div></div></li>
-      <li><span class="n" aria-hidden="true">3</span><h3>Conecte suas contas e peça</h3><p>Ligue e-mail, agenda, anúncios e loja em poucos toques. A partir daí é conversa.</p>
-        <div class="ficha" aria-hidden="true"><div><span>Google</span><b class="ok">Conectado</b></div><div><span>Meta Ads</span><b class="ok">Conectado</b></div></div></li>
-    </ol>
+  <section class="secao" id="troca">
+    <div class="titulo"><h2>Troque de IA sem recomeçar a conversa</h2>
+      <p>Abra o Claude para pesquisar e passe para o ChatGPT escrever. A nova IA recebe o histórico da conversa e responde a partir dele.</p></div>
+    <figure class="tela-real"><picture><source media="(max-width: 759px)" srcset="/img/tela-troca-cel.webp" width="780" height="1760"><img src="/img/tela-troca-1200.webp" srcset="/img/tela-troca-1200.webp 1200w, /img/tela-troca-2000.webp 2000w" sizes="(max-width: 1260px) 92vw, 1180px" alt="Conversa no Hatchi: o Claude resume as avaliações de uma loja, a nota “Agora com o Codex” marca a troca e o Codex monta a página usando esse resumo" width="2000" height="1625" loading="lazy"></picture>
+      <figcaption>Tela do Hatchi com dados de exemplo. O Claude leu as avaliações; o Codex, a IA da conta do ChatGPT, continuou pelo resumo dele.</figcaption></figure>
+  </section>
+
+  <section class="secao">
+    <div class="limite">
+      <div><h2>Bateu o limite? A próxima conta assume.</h2>
+        <ul class="checks">
+          <li>Conecte mais de uma conta de Claude e de ChatGPT, como a do trabalho e a pessoal.</li>
+          <li>Veja quanto resta em cada uma antes de começar uma tarefa longa.</li>
+          <li>Quando uma chega ao limite, o Hatchi avisa na conversa e segue com outra conta conectada.</li>
+        </ul></div>
+      <figure class="tela-real"><picture><source media="(max-width: 759px)" srcset="/img/tela-uso-cel.webp" width="780" height="1760"><img src="/img/tela-uso-1200.webp" srcset="/img/tela-uso-1200.webp 1200w, /img/tela-uso-2000.webp 2000w" sizes="(max-width: 1260px) 92vw, 660px" alt="Página Uso das contas: Claude Trabalho com 8% restante e o aviso de que o Hatchi troca para a outra conta sozinho; Claude Pessoal, Codex e Gemini com saldo" width="2000" height="1188" loading="lazy"></picture>
+        <figcaption>Uso das contas, com dados de exemplo.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="secao" id="projetos">
+    <div class="titulo"><h2>Um cliente não vaza para o outro</h2>
+      <p>Cada projeto tem as próprias conversas, arquivos, memória, contas e permissões. O que a IA aprende em um não aparece no outro.</p></div>
+    <ul class="projetos">
+      <li><h3><i aria-hidden="true">C</i>Cafeteria Aurora</h3><dl><div><dt>Contas</dt><dd>Claude e Codex, trabalho</dd></div><div><dt>Memória</dt><dd>Tom de voz, preços, fornecedores</dd></div><div><dt>Conectores</dt><dd>Gmail e Google Drive da loja</dd></div></dl></li>
+      <li><h3><i aria-hidden="true">E</i>Estúdio Maré</h3><dl><div><dt>Contas</dt><dd>Codex, trabalho</dd></div><div><dt>Memória</dt><dd>Proposta padrão, prazos, revisões</dd></div><div><dt>Conectores</dt><dd>Notion e GitHub do estúdio</dd></div></dl></li>
+      <li><h3><i aria-hidden="true">P</i>Pessoal</h3><dl><div><dt>Contas</dt><dd>Claude, pessoal</dd></div><div><dt>Memória</dt><dd>Viagens, estudos, casa</dd></div><div><dt>Conectores</dt><dd>Google Agenda</dd></div></dl></li>
+    </ul>
+    <p class="nota">Projetos de exemplo.</p>
   </section>
 
   <section class="secao" id="o-que-faz">
-    <div class="titulo"><h2>Cada tarefa termina com prova</h2>
-      <p>A captura da tela, o link publicado ou o número conferido na fonte.</p></div>
+    <div class="titulo"><h2>Não só responde. Faz, e pede o seu ok.</h2>
+      <p>As IAs trabalham nos seus arquivos e nas ferramentas que você já usa. Você acompanha pelo computador ou pelo celular.</p></div>
     <div class="faz">
       <figure class="conversa" aria-label="Exemplo de conversa com o Hatchi">
-        <p class="eu">Faz 3 fotos do frasco novo em ambiente de banheiro e sobe um anúncio pausado na Meta.</p>
+        <p class="eu">Faz 3 fotos do frasco novo em ambiente de banheiro e monta o anúncio, sem publicar.</p>
         <div class="ele"><p>Pronto. Fotos conferidas com o produto real: tampa, frasco e tamanho.</p>
           <div class="fotos"><img src="/img/frasco-1.webp" alt="Frasco de vidro sobre bancada de pedra" width="640" height="640" loading="lazy"><img src="/img/frasco-2.webp" alt="O mesmo frasco ao lado de um espelho e uma planta" width="640" height="640" loading="lazy"><img src="/img/frasco-3.webp" alt="Mão pegando o mesmo frasco na bancada" width="640" height="640" loading="lazy"></div>
-          <span class="selo-ok">Anúncio criado e pausado</span></div>
-        <p class="eu">Pode ativar com R$ 50 por dia.</p>
-        <p class="ele">Ativado. Volto amanhã às 9h com o resultado do primeiro dia.</p>
+          <span class="espera">Aguardando o seu ok</span></div>
+        <p class="eu">Aprovado. Toda segunda às 9h, me manda o resumo da semana.</p>
+        <p class="ele">Combinado. Criei a rotina: segunda, 9h, neste projeto.</p>
       </figure>
       <ul class="frentes">
-        <li><h3>Imagens e vídeos</h3><p>Fotos fiéis ao produto, anúncios em todos os formatos e cortes de vídeo legendados.</p></li>
-        <li><h3>Mídia paga</h3><p>Diagnóstico das contas, campanhas montadas e escala com cuidado, sempre com a sua aprovação.</p></li>
-        <li><h3>Loja e marketplace</h3><p>Cadastro de produto, anúncios, ERP e pedidos, lendo antes de alterar.</p></li>
-        <li><h3>Sites e sistemas</h3><p>Corrige, cria telas e publica, com testes e captura no celular antes de dizer que terminou.</p></li>
+        <li><h3>Conectores</h3><p>Gmail, Google Agenda, Google Drive, GitHub, Notion, Canva, Stripe, Supabase e outros, ligados por projeto.</p></li>
+        <li><h3>Rotinas</h3><p>Trabalhos que rodam no dia e na hora marcados, mesmo com o seu computador desligado.</p></li>
+        <li><h3>Arquivos, agenda, tarefas e quadros</h3><p>No mesmo lugar das conversas. Arquivo alterado guarda a versão anterior.</p></li>
+        <li><h3>Aprovação antes do que importa</h3><p>Pagar, publicar, enviar ou apagar espera o seu ok num cartão que mostra a ação.</p></li>
       </ul>
     </div>
   </section>
 
   <section class="secao">
     <div class="servidor">
-      <div><h2>O servidor é seu. Você nunca fica preso.</h2>
+      <div><h2>Suas contas, seu servidor, suas chaves</h2>
         <ul class="checks">
-          <li>A VPS é contratada na sua conta da Hostinger e cobrada direto por ela.</li>
+          <li>O servidor fica na sua conta da Hostinger, no seu nome.</li>
+          <li>As IAs usam as suas chaves sem ver o valor. Ele não aparece na conversa.</li>
           <li>Se cancelar o Hatchi, o servidor e os arquivos continuam com você.</li>
-          <li>Já tem servidor? O Hatchi se adapta à sua organização, sem mover nem renomear nada.</li>
-          <li>Desinstalar devolve o servidor exatamente como estava.</li>
+          <li>Já tem servidor? O Hatchi se adapta às suas pastas, sem mover nem renomear nada.</li>
         </ul></div>
       <div class="mapa" aria-hidden="true">
-        <p>Mapa do seu servidor, só lido</p>
-        <ul><li>clientes</li><li class="d">loja-acme</li><li class="d">blog-acme</li><li>sites</li><li class="d">institucional</li></ul>
-        <p>3 projetos encontrados · nada alterado</p>
+        <p>Seu servidor</p>
+        <ul><li>projetos</li><li class="d">cafeteria-aurora</li><li class="d">estudio-mare</li><li class="d">pessoal</li><li>chaves, fora da conversa</li></ul>
       </div>
     </div>
   </section>
 
-  <section class="secao" id="skills">
-    <div class="titulo"><h2>Skills: ensine trabalhos novos ao seu time</h2>
-      <p>Cada skill é um método testado em operação real. Compre só as que fazem sentido para você.</p></div>
-    <ul class="arco" id="vitrine" tabindex="0" aria-label="Skills em destaque">
-      <li data-slug="fotos-de-produto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><h3>Fotos de produto e pessoa</h3><b>R$ 15,00</b></li>
-      <li data-slug="diagnostico-de-midia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></svg><h3>Diagnóstico de mídia paga</h3><b>R$ 15,00</b></li>
-      <li data-slug="anuncios-de-marketplace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l1.5-5h13L20 10zM5.5 10v9h13v-9M10 19v-5h4v5"/></svg><h3>Anúncios de marketplace</h3><b>R$ 12,00</b></li>
-      <li data-slug="cortes-do-youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/></svg><h3>Cortes verticais de vídeo longo</h3><b>R$ 15,00</b></li>
-      <li data-slug="margem-e-preco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg><h3>Margem e preço</h3><b>R$ 9,00</b></li>
-    </ul>
-    <p class="centro"><a class="btn claro" href="/loja">Ver todas as skills</a></p>
-  </section>
-
   <section class="secao" id="preco">
-    <div class="titulo"><h2>Quanto custa</h2><p>Três partes, cada uma cobrada por quem entrega.</p></div>
+    <div class="titulo"><h2>Quanto custa</h2><p>Uma mensalidade do Hatchi. O servidor e as IAs ficam nas suas contas, cobrados por quem entrega.</p></div>
     <div class="precos">
       <div class="plano"><h3>Plano Hatchi</h3><p class="valor"><span id="preco-plano">R$ 389,90</span> <small>por mês</small></p>
-        <p>Agentes, conectores, memória e atualizações. Cobrado mensalmente pela Stripe.</p></div>
+        <p>Contas de IA, projetos, memória, conectores, rotinas e atualizações. Cancele quando quiser.</p></div>
       <div><h3>Servidor (VPS)</h3><p class="valor">Tabela <small>da Hostinger</small></p>
-        <p>Plano KVM 2 ou maior, cobrado direto pela Hostinger. O preço exato aparece antes de você confirmar.</p></div>
-      <div><h3>Skills</h3><p class="valor">R$ 5 a R$ 15 <small>cada</small></p>
-        <p>Compra única, sem mensalidade. Kits com desconto.</p></div>
+        <p>Plano KVM 2 ou maior, cobrado direto por ela. O preço aparece antes de você confirmar.</p></div>
+      <div><h3>Suas IAs</h3><p class="valor">O que você já paga</p>
+        <p>Use as assinaturas que você já tem. O Hatchi não cobra nada por cima delas.</p></div>
     </div>
-    <p class="nota">Os agentes usam a sua própria conta de IA (Claude ou outra compatível), conectada no primeiro acesso.</p>
+    <p class="nota">Opcional: <a href="/loja">skills</a>, métodos prontos para as IAs seguirem, de R$ 5 a R$ 15 em compra única.</p>
   </section>
 
-  <section class="secao duvidas">
+  <section class="secao duvidas" id="duvidas">
     <h2>Perguntas frequentes</h2>
     <div>
-      <details open><summary>Preciso entender de programação ou de servidor?</summary><p>Não. O Hatchi contrata a VPS, instala tudo e mostra o andamento. Você só confirma o preço e conecta as suas contas.</p></details>
-      <details><summary>Os agentes fazem alguma coisa sem eu saber?</summary><p>Ações que gastam dinheiro, publicam, enviam ou apagam esperam a sua aprovação num cartão da conversa. O resto ele executa e mostra a prova.</p></details>
-      <details><summary>E se eu já tiver um servidor?</summary><p>Você instala o Hatchi com um comando que a gente gera. Ele lê como suas pastas e projetos estão organizados e monta o mapa por cima, sem mover nem renomear nada.</p></details>
-      <details><summary>O que acontece se eu cancelar?</summary><p>O servidor continua seu na Hostinger, com os arquivos. Se quiser, desinstala o Hatchi e ele volta ao estado anterior.</p></details>
-      <details><summary>Onde ficam as minhas senhas e chaves?</summary><p>No seu servidor, não no nosso. Os agentes usam as chaves sem ver o valor: ele é trocado fora da conversa e nunca aparece no chat.</p></details>
+      <details open><summary>Por que não usar direto o Claude ou o ChatGPT?</summary><p>Se você usa uma IA só, para conversas soltas, o aplicativo dela basta. O Hatchi é para quem usa mais de uma, ou cuida de vários projetos, e quer conversas, arquivos e memória no mesmo lugar, sem explicar tudo de novo a cada troca.</p></details>
+      <details><summary>O que vai junto quando eu troco de IA?</summary><p>O histórico da conversa, os arquivos e a memória do projeto. A troca fica marcada na conversa, então você sabe qual IA assumiu dali em diante.</p></details>
+      <details><summary>Quais IAs posso conectar?</summary><p>Claude e ChatGPT (pelo Codex), com mais de uma conta de cada, e Gemini pelo login do Google no seu servidor. Também dá para usar modelos por chave de API.</p></details>
+      <details><summary>Preciso continuar pagando as IAs?</summary><p>Sim. O Hatchi usa as suas assinaturas e os limites de cada plano continuam valendo. O que muda é aproveitar todas elas num lugar só.</p></details>
+      <details><summary>Preciso entender de programação ou de servidor?</summary><p>Não. O Hatchi instala tudo e mostra o andamento. Você confirma o preço do servidor e conecta as suas contas.</p></details>
+      <details><summary>Onde ficam as minhas senhas e chaves?</summary><p>No seu servidor. As IAs usam as chaves sem ver o valor: ele é trocado fora da conversa.</p></details>
+      <details><summary>O que acontece se eu cancelar?</summary><p>O servidor continua seu na Hostinger, com os arquivos. Se quiser, desinstale o Hatchi.</p></details>
+      <details><summary>Quando posso começar?</summary><p>O cadastro ainda não está aberto. Deixe o seu e-mail e você recebe o aviso assim que abrir.</p></details>
     </div>
   </section>
 
-  <section class="secao">
+  <section class="secao" id="acesso">
     <div class="final">
-      <h2>Você coordena.<br>Eles fazem.</h2>
-      <p>Cadastro, assinatura e servidor em uma tela só.</p>
-      <a class="btn aqua" href="/comecar">Criar minha conta</a>
+      <h2>Pare de explicar tudo<br>de novo para cada IA.</h2>
+      <p class="apoio">Entre na lista e receba o aviso quando o cadastro abrir.</p>
+      <form class="lista" data-lista="final" novalidate>
+      <div class="linha-form"><input id="email-final" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required maxlength="254" aria-describedby="recado-final">
+      <button class="btn aqua" type="submit">Quero acesso</button></div>
+      <input class="mel" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="recado" id="recado-final" role="status"></p>
+      <p class="dica">O cadastro abre em breve e você recebe o aviso por e-mail. Sem cartão. <a href="/privacidade">Privacidade</a></p>
+    </form>
       <img src="/img/tako-4k-640.webp" srcset="/img/tako-4k-640.webp 640w, /img/tako-4k-1120.webp 1120w" sizes="380px" alt="" width="640" height="646" loading="lazy">
     </div>
   </section>
 </main>
 
-<footer class="rodape"><img src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="98" height="21"><span>Hatchi é um produto da Tamura Labs.</span></footer>
+<footer class="rodape"><img src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="98" height="21"><nav aria-label="Rodapé"><a href="/loja">Skills</a><a href="/privacidade">Privacidade</a></nav><span>Hatchi é um produto da Tamura Labs.</span></footer>
 <script type="module" src="/assets/anel.js"></script>
+<script type="module" src="/assets/lista.js"></script>
 <script type="module" src="/assets/inicio.js"></script>
 </body>
 </html>

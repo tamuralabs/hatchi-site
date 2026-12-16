@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://lista.hatchi.com.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Em breve · Hatchi</title>
 <meta name="robots" content="noindex">
@@ -19,10 +19,17 @@
 </header>
 <main class="painel com-tako-acima">
   <img src="/img/tako-4k-640.webp" alt="" width="640" height="646">
-  <h1>O Hatchi abre para novos clientes em breve</h1>
-  <p class="mudo">Estamos terminando os últimos testes do cadastro e da contratação do servidor. Enquanto isso, veja o que os agentes aprendem com as skills.</p>
-  <a class="btn btn-destaque btn-bloco" href="/loja">Ver as skills</a>
-  <a class="btn btn-linha btn-bloco mt-16" href="/">Voltar ao início</a>
+  <h1>O cadastro abre em breve</h1>
+  <p class="mudo">Deixe o seu e-mail e você recebe o aviso quando puder criar a conta e conectar as suas IAs.</p>
+  <form class="lista" data-lista="comecar" novalidate>
+      <div class="linha-form"><input id="email-comecar" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required maxlength="254" aria-describedby="recado-comecar">
+      <button class="btn btn-destaque" type="submit">Quero acesso</button></div>
+      <input class="mel" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="recado" id="recado-comecar" role="status"></p>
+      <p class="dica">O cadastro abre em breve e você recebe o aviso por e-mail. Sem cartão. <a href="/privacidade">Privacidade</a></p>
+    </form>
+  <a class="btn btn-linha btn-bloco mt-16" href="/">Conhecer o Hatchi</a>
 </main>
+<script type="module" src="/assets/lista.js"></script>
 </body>
 </html>
