@@ -54,7 +54,7 @@ export function iconeCategoria(cat) {
   svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
   const p = document.createElementNS(ns, 'path');
   p.setAttribute('d', PATHS[cat] || PATHS.sistemas);
-  p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#C8F542'); p.setAttribute('stroke-width', '1.8');
+  p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#F1F7F6'); p.setAttribute('stroke-width', '1.8');
   p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round');
   svg.append(p);
   const box = el('span', { class: 'icone-cat' }); box.append(svg);

@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skills do Hatchi · Loja</title>
 <meta name="description" content="Skills para os agentes do Hatchi: fotos de produto, mídia paga, marketplace, conteúdo, dados e sistemas. Compra única de R$ 5 a R$ 15.">
 <link rel="canonical" href="https://hatchi.com.br/loja">
-<meta name="theme-color" content="#0B2A2E">
+<meta name="theme-color" content="#F1F7F6">
 <link rel="icon" href="/brand/hatchi-simbolo-abismo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/estilo.css">
 </head>
@@ -25,8 +25,9 @@
 <main>
   <section class="secao">
     <div class="wrap">
-      <div class="titulo">
+      <div class="titulo com-tako">
         <h1>Skills</h1>
+        <img src="/img/tako-4k-640.webp" alt="" width="640" height="646">
         <p class="mudo">Métodos prontos que os seus agentes passam a seguir. Compra única, sem mensalidade, e as atualizações chegam sozinhas.</p>
       </div>
       <div id="aviso" class="aviso" hidden></div>
@@ -34,12 +35,10 @@
       <div class="chips" role="group" aria-label="Filtrar por área" id="filtros"></div>
       <div class="grade grade-3" id="lista" aria-live="polite"><p class="carregando">Carregando skills…</p></div>
 
-      <div class="separador">Kits com desconto</div>
-      <h2 class="sr">Kits</h2>
+      <h2 class="separador">Kits com desconto</h2>
       <div class="grade grade-3" id="kits"></div>
 
-      <div class="separador">Incluídas no plano</div>
-      <h2 class="sr">Skills incluídas no plano</h2>
+      <h2 class="separador">Incluídas no plano</h2>
       <p class="mudo">Sem custo para quem assina. Feitas a partir de trabalhos abertos de outros autores, com o crédito de cada um.</p>
       <details class="recolhe" id="incluidas-caixa">
         <summary class="btn btn-linha btn-bloco" id="incluidas-resumo">Ver as skills incluídas</summary>
