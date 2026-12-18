@@ -65,7 +65,7 @@ h1 .l2 { color: var(--mare); }
 .linhas { position: absolute; left: 0; top: -46px; width: 1440px; height: 620px; }
 .linhas path { stroke: #a9c4c4; stroke-width: 1.3; }
 .cena { position: absolute; inset: 0; isolation: isolate; }
-.tako { position: absolute; left: 508px; top: 56px; z-index: 1; width: 424px; height: auto; max-width: none; pointer-events: none; }
+.tako { position: absolute; left: 485px; top: 86px; z-index: 1; width: 470px; height: auto; max-width: none; pointer-events: none; }
 .tela { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
 .vivo .tako { visibility: hidden; }
 .fps { position: absolute; z-index: 6; left: var(--lado); bottom: 20px; padding: 8px 12px; border-radius: 10px; background: var(--abismo); color: var(--espuma); font-size: 13px; }
@@ -179,7 +179,7 @@ details p { padding: 0 48px 24px 0; color: var(--cinza); }
   .palco { height: auto; padding-top: calc(336px * var(--s)); margin-top: 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-inline: var(--lado); padding-bottom: 28px; }
   .estagio { width: 390px; height: 356px; margin-left: -195px; }
   .linhas { display: none; }
-  .tako { left: 70px; top: 22px; width: 250px; }
+  .tako { left: 55px; top: 40px; width: 280px; }
   .solto { position: static; rotate: -2deg; } .dir { rotate: 2deg; }
   .boia { width: auto; height: 100%; padding: 16px; border-radius: 18px; animation: none; }
   .solto strong { font-size: 16px; margin-top: 12px; } .espera { padding: 5px 9px; font-size: 12.5px; white-space: nowrap; }

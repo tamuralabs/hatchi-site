@@ -19,11 +19,11 @@ const CARTOES = [
 
 // Medidas no estágio lógico (1440 ou 390 de largura); ang e arco em graus, y e alt em px. tako: esquerda, topo, largura.
 // letra: título, texto, ícone, recuo, vão. No celular só os cartões, maiores em relação ao anel, para o texto ser lido.
-const GRANDE = { l: 1440, a: 620, x: 720, y: 322, raio: 400, longe: 1800, canto: 16, tako: [508, 56, 424], letra: [18, 13, 38, 16, 12], paineis: [
+const GRANDE = { l: 1440, a: 620, x: 720, y: 322, raio: 400, longe: 1800, canto: 16, tako: [485, 86, 470], letra: [18, 13, 38, 16, 12], paineis: [
   ...CARTOES.map((c, i) => ({ ...c, ang: i * 60, arco: 33, y: [0, -16, 8, -8, 12, -12][i], alt: 88 })),
   ...[30, 90, 150, 210, 270, 330].map((ang) => ({ ang, arco: 12, y: 4, alt: 70 })),
 ] };
-const PEQUENO = { l: 390, a: 356, x: 195, y: 186, raio: 214, longe: 1100, canto: 14, tako: [70, 22, 250], letra: [15.5, 12, 34, 12, 10],
+const PEQUENO = { l: 390, a: 356, x: 195, y: 186, raio: 214, longe: 1100, canto: 14, tako: [55, 40, 280], letra: [15.5, 12, 34, 12, 10],
   paineis: CARTOES.map((c, i) => ({ ...c, ang: i * 60, arco: 50, y: [0, -8, 6, -6, 8, -4][i], alt: 72 })) };
 
 const VS_ANEL = `#version 300 es
@@ -47,11 +47,11 @@ void main() {
 const VS_TAKO = `#version 300 es
 in vec2 p; uniform vec2 tela, olha; uniform vec4 caixa; uniform float t; out vec2 v;
 void main() {
-  v = p; vec2 q = p, r = p - vec2(.497, .70);
-  float d = length(r * vec2(1., 1.25)), a = atan(r.y, r.x), solto = smoothstep(.10, .46, d) * smoothstep(.56, .74, p.y);
+  v = p; vec2 q = p, r = p - vec2(.5, .72);
+  float d = length(r * vec2(1., 1.25)), a = atan(r.y, r.x), solto = smoothstep(.10, .46, d) * max(smoothstep(.60, .78, p.y), smoothstep(.20, .32, abs(r.x)) * smoothstep(.40, .55, p.y));
   q += vec2(-r.y, r.x) / max(d, .001) * solto * .020 * sin(t * 1.7 + a * 3. - d * 5.);
   q += r * solto * .045 * sin(t * 1.15 + a * 2.);
-  vec2 k = (p - vec2(.497, .37)) / vec2(.42, .44);
+  vec2 k = (p - vec2(.5, .29)) / vec2(.30, .32);
   q += olha * vec2(.020, .014) * sqrt(max(0., 1. - dot(k, k)));
   float ar = sin(t * 1.15);
   q = vec2(.5 + (q.x - .5) * (1. - .004 * ar), .82 + (q.y - .82) * (1. + .007 * ar) + .009 * sin(t * .9));
@@ -63,12 +63,12 @@ void main() {
 // Piscar: a pálpebra da segunda imagem (REC: onde ela cai na imagem do Tako) desce com os cílios na ponta, só na elipse do olho.
 const FS_TAKO = `#version 300 es
 precision highp float; in vec2 v; uniform sampler2D corpo, olhos; uniform float pisca; out vec4 cor;
-const vec4 REC = vec4(.23, .34, .53, .22); const vec2 RAIO = vec2(.086);
+const vec4 REC = vec4(.27, .26, .45, .32); const vec2 RAIO = vec2(.083, .098);
 void main() {
   cor = texture(corpo, v);
   if (pisca <= 0.) return;
-  vec2 o = v.x < .5 ? vec2(.3365, .4510) : vec2(.6505, .4498), e = (v - o) / RAIO, s = v + vec2(0., (1. - pisca) * .115);
-  float dentro = smoothstep(1., .9, length(e)), cilio = o.y + .046 - .024 * e.x * e.x;
+  vec2 o = v.x < .5 ? vec2(.3769, .3602) : vec2(.6257, .3644), e = (v - o) / RAIO, s = v + vec2(0., (1. - pisca) * .115);
+  float dentro = smoothstep(1., .9, length(e)), cilio = o.y + .048 - .024 * e.x * e.x;
   float cobre = max(smoothstep(.003, -.003, s.y - cilio), smoothstep(.9, 1., pisca));
   cor.rgb = mix(cor.rgb, textureLod(olhos, (s - REC.xy) / REC.zw, 0.).rgb, dentro * cobre);
 }`;
@@ -245,7 +245,7 @@ async function ligar() {
   const c = document.createElement('canvas'), ctx = c.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
   if (!ctx) return;
   const letras = ['400', '800'].map((p) => document.fonts.load(`${p} 16px Manrope`));
-  olhos = await imagem('/img/tako-olhos.webp');
+  olhos = await imagem('/img/polvo-olhos.webp');
   await Promise.all([tako.decode(), ...letras]);
   c.className = 'tela'; tela = c; gl = ctx; iniciar(); desenhar();
   c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); palco.classList.remove('vivo'); cancelAnimationFrame(quadro); quadro = 0; rec = null; });
