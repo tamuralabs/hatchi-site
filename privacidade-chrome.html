@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacidade do Hatchi para Chrome</title>
+<meta name="theme-color" content="#F1F7F6">
+<link rel="icon" href="/brand/hatchi-simbolo-abismo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Hatchi, início"><img class="horizontal" src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="131" height="28"><img class="simbolo" src="/brand/hatchi-simbolo-abismo.svg" alt="Hatchi" width="27" height="28"></a>
+    <nav aria-label="Principal"><a class="link" href="/loja">Skills</a></nav>
+  </div>
+</header>
+<main class="texto wrap">
+<h1>Privacidade do Hatchi para Chrome</h1>
+<p>Versão 1.4.0 da extensão · 20/12/2026</p>
+<p>Ao conectar o Chrome ao Hatchi, você permite que o servidor escolhido execute tarefas em abas autorizadas. Isso inclui ler páginas, clicar, digitar e capturar a área visível. Essas ações podem usar a sua sessão já aberta em um site.</p>
+<p><strong>Confira o endereço da instalação antes de parear.</strong> Quem controla esse servidor pode solicitar ações nos sites que você liberar. As regras de aprovação do chat dependem da instalação.</p>
+<h2>O que fica no Chrome</h2>
+<p>O perfil do Chrome guarda o endereço do servidor, a credencial de conexão, os sites permitidos e sua preferência de pausa. Os vínculos entre abas e grupos ficam no armazenamento da sessão.</p>
+<p>Cada permissão vale para uma origem específica, que inclui protocolo, domínio e porta. Autorizar um domínio não libera automaticamente seus subdomínios.</p>
+<h2>O que chega ao servidor</h2>
+<ul>
+<li><p><strong>Ao parear</strong>, a extensão envia o nome escolhido para o navegador e um código de uso único. O servidor devolve uma credencial para reconhecer esse navegador nas próximas conexões.</p></li>
+<li><p><strong>Ao conectar</strong>, o servidor recebe a credencial e a versão da extensão. A instalação pode registrar a última atividade do navegador. Como em outros serviços de internet, o servidor que recebe a conexão tem acesso ao endereço IP de origem.</p></li>
+<li><p><strong>Durante a tarefa</strong>, a extensão pode enviar títulos e endereços das páginas, textos visíveis, descrições de campos e botões, resultados de ações e capturas de tela solicitadas. Isso se aplica às abas que o Hatchi abriu ou que você entregou a ele.</p></li>
+</ul>
+<p>A extensão usa a permissão de depuração do Chrome para executar essas tarefas. A leitura estruturada omite os valores digitados nos campos e retira os parâmetros de consulta e o fragmento do endereço principal da página. A extensão não solicita a lista de cookies nem o histórico completo do navegador.</p>
+<p><strong>Textos e capturas ainda podem revelar dados pessoais.</strong> Exemplos incluem nomes, endereços, mensagens, dados financeiros e informações de saúde. Evite compartilhar páginas com dados que você não pode enviar ao servidor ou ao serviço de inteligência artificial.</p>
+<h2>Quem recebe os dados e para quê</h2>
+<p>A extensão se comunica por HTTPS e WSS com a instalação que você escolheu. A instalação usa os dados para autenticar o navegador, executar a tarefa e devolver o resultado no chat.</p>
+<p>O conteúdo da tarefa pode seguir para o provedor de inteligência artificial configurado na conversa. A hospedagem e o processamento podem ocorrer em outros países. Antes de compartilhar dados, confira com o administrador quais fornecedores participam, quem pode acessar as conversas e por quanto tempo os dados ficam guardados.</p>
+<p>A extensão não inclui anúncios nem ferramentas de medição de audiência. O uso e a transferência dos dados recebidos pelas APIs do Chrome seguem as <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">regras de uso limitado da Chrome Web Store</a>. Não vendemos esses dados, não os usamos para publicidade personalizada nem para conceder crédito ou avaliar a capacidade de pagamento.</p>
+<h2>Como interromper o acesso e pedir a exclusão</h2>
+<ul>
+<li><p><strong>Remover este site</strong> revoga a permissão da origem selecionada.</p></li>
+<li><p><strong>Parar tudo</strong> interrompe o controle e a reconexão automática até você retomar.</p></li>
+<li><p><strong>Desparear</strong> remove do perfil local a credencial, o endereço do servidor e as permissões da extensão. No Hatchi, remova também o dispositivo em <strong>Integrações › Navegador</strong> para revogar a conexão no servidor.</p></li>
+</ul>
+<p>Desparear não desfaz ações já realizadas nem apaga os dados enviados. Conversas, capturas e registros podem continuar armazenados conforme as configurações da instalação e as políticas de seus fornecedores.</p>
+<p>Para consultar, corrigir ou excluir dados de uma instalação, procure o administrador responsável. Para falar com a Tamura Labs sobre a extensão ou uma instalação administrada por ela, escreva para <a href="mailto:guilherme@tamuralabs.com.br">guilherme@tamuralabs.com.br</a>. Informe qual instalação você utiliza. Não envie senhas, credenciais ou códigos de pareamento.</p>
+</main>
+</body>
+</html>
