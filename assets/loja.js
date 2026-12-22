@@ -17,6 +17,7 @@ function cartaoSkill(s) {
     el('h3', {}, s.nome),
     el('p', {}, s.entrega),
     el('div', { class: 'tags' },
+      loja.niveis?.[s.nivel] ? el('span', { class: 'tag' }, loja.niveis[s.nivel].nome) : null,
       el('span', { class: 'tag' }, loja.categorias[s.categoria]),
       ...s.requer.map((r) => el('span', { class: 'tag' }, `Requer ${r}`)),
       !s.disponivel && !s.comprada ? el('span', { class: 'tag breve' }, 'Em preparação') : null),
@@ -69,7 +70,8 @@ function render() {
 }
 
 async function comprar(pedido) {
-  if (!logado) { location.href = `/entrar?volta=${encodeURIComponent('/loja')}`; return; }
+  // o cadastro ainda não abriu: quem tenta comprar vai para a lista de espera
+  if (!logado) { location.href = '/comecar'; return; }
   const btn = $('#pagar'); btn.disabled = true;
   try {
     const r = await api('POST', '/api/loja/checkout', pedido);
@@ -82,7 +84,15 @@ async function iniciar() {
   if (q.get('compra') === 'ok') aviso($('#aviso'), 'ok', 'Pagamento recebido. As skills aparecem no seu Hatchi em instantes (no Pix, assim que o banco confirmar).');
   if (q.get('compra') === 'cancelada') aviso($('#aviso'), 'info', 'Compra cancelada. Nada foi cobrado.');
   logado = false;
-  try { loja = await api('GET', '/api/loja'); render(); }
+  try {
+    loja = await api('GET', '/api/loja');
+    const niveis = Object.values(loja.niveis || {});
+    if (niveis.length) {
+      $('#niveis').replaceChildren('Preço por complexidade: ', ...niveis.flatMap((n, i) => [i ? ' · ' : '', el('span', {}, `${n.nome} ${reais(n.preco)}`)]));
+      $('#niveis').hidden = false;
+    }
+    render();
+  }
   catch (e) { $('#lista').replaceChildren(el('p', { class: 'aviso erro' }, e.message)); }
   $('#pagar').addEventListener('click', () => comprar({ skills: [...carrinho] }));
 }

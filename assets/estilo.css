@@ -216,6 +216,8 @@ fieldset.opcoes { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
 .com-tako p { max-width: 34em; margin: 0; font-size: 1.125rem; }
 .com-tako img { width: 100%; height: auto; grid-area: 1 / 2 / 3; }
 .com-tako h1 { align-self: end; margin: 0; } .titulo.com-tako { row-gap: 14px; } .com-tako p { align-self: start; }
+.com-tako p.niveis { font-size: .95rem; font-weight: 600; color: var(--texto-2); } .niveis span { white-space: nowrap; }
+@media (min-width: 640px) { .titulo.com-tako:has(.niveis:not([hidden])) img { grid-row: 1 / 4; } }
 .painel.com-tako-acima { text-align: center; }
 .com-tako-acima > img { width: min(72%, 300px); height: auto; margin: 0 auto 24px; }
 @media (max-width: 639px) { .titulo.com-tako { grid-template-columns: 1fr 112px; gap: 12px; } .com-tako img { grid-row: 1; } .com-tako p { grid-column: 1 / -1; font-size: 1.0625rem; } .secao { padding: 28px 0 56px; } }
