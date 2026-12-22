@@ -42,8 +42,8 @@ function cartaoKit(k) {
     el('ul', { class: 'lista-check' }, ...nomes.map((n) => el('li', {}, n))),
     el('div', { class: 'rodape-cartao' },
       k.disponivel
-        // o kit tem preço próprio: a compra é escolhida de novo na loja da central, já com o cupom
-        ? el('a', { class: 'btn btn-destaque btn-bloco', href: `${naCentral('/loja', { cupom: cupom.levar() })}#kits` }, 'Comprar kit')
+        // o kit tem preço próprio: a loja da central abre com ele separado (e o cupom), a pessoa entra e paga
+        ? el('a', { class: 'btn btn-destaque btn-bloco', href: naCentral('/loja', { kit: k.slug, cupom: cupom.levar() }) }, 'Comprar kit')
         : el('button', { class: 'btn btn-linha btn-bloco', type: 'button', disabled: true }, 'Em breve')),
   );
 }
