@@ -1,10 +1,13 @@
-// Utilidades das páginas públicas: chamadas à central, dinheiro em reais e mensagens.
+// Utilidades das páginas públicas: dados do site, cupom na central, dinheiro em reais e mensagens.
+// <html data-central> aponta a central (cadastro, login e pagamento): só o cupom é consultado lá.
+export const CENTRAL = document.documentElement.dataset.central || 'https://central.hatchi.com.br';
 export async function api(method, path, body) {
-  const res = await fetch(path, {
+  const res = await fetch(path === '/api/cupom' ? CENTRAL + path : path, {
     method,
     headers: body !== undefined ? { 'Content-Type': 'application/json' } : {},
     body: body !== undefined ? JSON.stringify(body) : undefined,
     credentials: 'same-origin',
+    signal: AbortSignal.timeout(12000),
   });
   let data = null;
   try { data = await res.json(); } catch { /* resposta sem corpo */ }
@@ -59,4 +62,45 @@ export function iconeCategoria(cat) {
   svg.append(p);
   const box = el('span', { class: 'icone-cat' }); box.append(svg);
   return box;
+}
+
+// Campo de cupom: confere o código na central e avisa quem usa (aoMudar recebe o resultado ou null).
+// O código também chega pelo link (?cupom=X): preenche e confere sozinho.
+// Sem resposta da central (rede), o código segue para lá no link, onde é conferido de novo.
+const CODIGO = /^[A-Z0-9_-]{3,40}$/;
+export function campoCupom({ para, corpo = () => ({}), aoMudar = () => {}, quandoPronto = Promise.resolve() }) {
+  const id = `cupom-${para}`;
+  const input = el('input', { id, name: 'cupom', autocomplete: 'off', spellcheck: 'false', autocapitalize: 'characters', maxlength: '40', placeholder: 'Ex.: BEMVINDO', 'aria-describedby': `${id}-msg` });
+  const btn = el('button', { class: 'btn btn-linha', type: 'button' }, 'Aplicar');
+  const msg = el('p', { class: 'cupom-msg', id: `${id}-msg`, 'aria-live': 'polite' });
+  let aplicado = null, semResposta = null;
+  const dizer = (texto, tipo) => { msg.textContent = texto.replace(/R\$ (?=\d)/g, 'R$\u00a0'); msg.className = `cupom-msg${tipo ? ` ${tipo}` : ''}`; };
+  async function aplicar() {
+    const codigo = input.value.trim().toUpperCase();
+    aplicado = null; semResposta = null; dizer('');
+    if (!codigo) { aoMudar(null); return; }
+    if (!CODIGO.test(codigo)) { dizer('Confira o código: use só letras, números, - ou _.', 'erro'); aoMudar(null); return; }
+    input.value = codigo; btn.disabled = true; dizer('Conferindo o cupom…');
+    try {
+      const r = await api('POST', '/api/cupom', { codigo, para, ...corpo() });
+      if (!r.valido) { dizer(r.erro || 'Cupom não encontrado.', 'erro'); aoMudar(null); return; }
+      const valores = para === 'plano' && r.totalCentavos != null && r.subtotalCentavos != null ? `: ${reais(r.totalCentavos)} em vez de ${reais(r.subtotalCentavos)}` : '';
+      aplicado = r; dizer(`${r.codigo}: ${r.descricao}${valores}.`, 'ok'); aoMudar(r);
+    } catch (e) {
+      if (e.status) { dizer(e.message, 'erro'); aoMudar(null); return; }
+      semResposta = codigo; dizer('Não deu para conferir o cupom agora. Tente de novo em instantes.', 'erro'); aoMudar(null);
+    } finally { btn.disabled = false; }
+  }
+  btn.addEventListener('click', aplicar);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); aplicar(); } });
+  const daUrl = (new URLSearchParams(location.search).get('cupom') || '').trim().toUpperCase();
+  if (CODIGO.test(daUrl)) { input.value = daUrl; quandoPronto.then(aplicar, () => {}); }
+  const caixa = el('div', { class: 'cupom-campo' }, el('label', { for: id }, 'Código do cupom'), el('div', { class: 'cupom-linha' }, input, btn), msg);
+  return { caixa, veioDoLink: !!input.value, codigo: () => aplicado?.codigo || null, levar: () => aplicado?.codigo || semResposta, reaplicar: aplicar };
+}
+
+// Link para a central levando o cupom, quando houver
+export function naCentral(caminho, params = {}) {
+  const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v));
+  return `${CENTRAL}${caminho}${q.size ? `?${q}` : ''}`;
 }

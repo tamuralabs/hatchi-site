@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-central="https://central.hatchi.com.br">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://central.hatchi.com.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skills do Hatchi · Loja</title>
 <meta name="description" content="Skills para as IAs do Hatchi: fotos de produto, mídia paga, marketplace, conteúdo, dados e sistemas. Compra única de R$&nbsp;9,90 a R$&nbsp;29,90, conforme a complexidade.">
@@ -16,8 +16,9 @@
   <div class="wrap">
     <a class="logo" href="/" aria-label="Hatchi, início"><img class="horizontal" src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="131" height="28"><img class="simbolo" src="/brand/hatchi-simbolo-abismo.svg" alt="Hatchi" width="27" height="28"></a>
     <nav aria-label="Principal">
-      <a class="link" href="/loja" aria-current="page">Skills</a>
-      <a class="btn btn-escuro btn-pequeno" href="/comecar">Começar</a>
+      <a class="link some-celular" href="/loja" aria-current="page">Skills</a>
+      <a class="link" href="https://central.hatchi.com.br/entrar">Entrar</a>
+      <a class="btn btn-escuro btn-pequeno" href="https://central.hatchi.com.br/comecar"><span>Testar <span class="dias">7 dias </span>grátis</span></a>
     </nav>
   </div>
 </header>
@@ -31,7 +32,10 @@
         <p class="mudo">Métodos prontos que as suas IAs passam a seguir. Compra única, sem mensalidade, e as atualizações chegam sozinhas.</p>
         <p class="niveis" id="niveis" hidden></p>
       </div>
-      <div id="aviso" class="aviso" hidden></div>
+      <details class="recolhe cupom-recolhe" id="cupom-recolhe">
+        <summary class="btn btn-linha btn-pequeno">Tenho um cupom</summary>
+        <div class="cupom-loja" id="cupom-caixa"><p class="mudo pequeno">O desconto aparece no carrinho e segue com você até o pagamento.</p></div>
+      </details>
 
       <div class="chips" role="group" aria-label="Filtrar por área" id="filtros"></div>
       <div class="grade grade-3" id="lista" aria-live="polite"><p class="carregando">Carregando skills…</p></div>
@@ -59,6 +63,7 @@
 <footer class="rodape">
   <div class="wrap">
     <img src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="94" height="20">
+    <nav aria-label="Rodapé"><a href="/loja">Skills</a><a href="/termos">Termos</a><a href="/licenca">Licença</a><a href="/privacidade">Privacidade</a><a href="https://central.hatchi.com.br/entrar">Entrar</a></nav>
     <span>Pagamento pela Stripe, com cartão ou Pix.</span>
   </div>
 </footer>
