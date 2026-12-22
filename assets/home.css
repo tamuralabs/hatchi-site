@@ -227,6 +227,7 @@ details.cupom[open] > summary::after { margin-top: 4px; }
 .cupom-msg.ok { color: var(--folha); }
 .cupom-msg.erro { color: #B3261E; }
 
+.rodape .empresa { flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.6; } .rodape .empresa a { display: inline; min-height: 0; padding: 0; }
 .rodape nav { flex-wrap: wrap; gap: 0 2px; }
 @media (max-width: 520px) {
   .topo { gap: 10px; } .acoes-topo { gap: 2px; } .entrar { padding: 0 10px; } .topo .btn { padding: 0 16px; } .topo .btn .dias { display: none; }

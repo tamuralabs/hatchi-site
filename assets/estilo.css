@@ -238,6 +238,7 @@ fieldset.opcoes { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
 
 /* Vendas abertas: topo com Entrar e teste grátis, rodapé com os documentos, cupom e documentos legais */
 @media (max-width: 520px) { .topo .btn .dias { display: none; } .topo nav { gap: 0; } .topo nav a.link { padding: 10px; } }
+.rodape .empresa { flex-basis: 100%; margin: 0; font-size: .8125rem; line-height: 1.6; } .rodape .empresa a { display: inline; min-height: 0; padding: 0; }
 .rodape nav { display: flex; flex-wrap: wrap; gap: 0 2px; }
 .rodape nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
 @media (max-width: 520px) { .rodape nav { margin-inline: -8px; } }
