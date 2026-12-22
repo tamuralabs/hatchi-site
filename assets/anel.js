@@ -14,7 +14,7 @@ const ICONES = {
 const CARTOES = [
   { icone: 'conversa', titulo: 'Claude', texto: 'Suas contas' }, { icone: 'projeto', titulo: 'Projetos', texto: 'Cada um separado' },
   { icone: 'codigo', titulo: 'ChatGPT', texto: 'Pelo Codex' }, { icone: 'memoria', titulo: 'Memória', texto: 'Segue na troca' },
-  { icone: 'brilho', titulo: 'Gemini', texto: 'Pelo login Google' }, { icone: 'ligar', titulo: 'Conectores', texto: 'Gmail, Drive, GitHub' },
+  { icone: 'brilho', titulo: 'Skills', texto: 'Métodos prontos' }, { icone: 'ligar', titulo: 'Conectores', texto: 'Gmail, Drive, GitHub' },
 ];
 
 // Medidas no estágio lógico (1440 ou 390 de largura); ang e arco em graus, y e alt em px. tako: esquerda, topo, largura.
