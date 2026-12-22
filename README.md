@@ -1,5 +1,9 @@
 # hatchi.com.br
 
-Landing do Hatchi. Gerada a partir da central (`site/gerar.mjs` no repositório da plataforma); não edite à mão.
+Landing do Hatchi, feita à mão (GitHub Pages). Cadastro, login e pagamento ficam na central (`https://central.hatchi.com.br`).
+
+Os dados da loja (`api/loja`, `api/publico`) e o texto dos Termos, da Licença e da Privacidade (trecho entre `<!-- central:<doc> -->` e `<!-- /central:<doc> -->`) vêm da central: no repositório hatchi-plataforma, `node site/gerar.mjs --so-dados <pasta-deste-site>`.
+
+`_lista/` é o worker da lista de espera (lista.hatchi.com.br), que continua atendendo o "apagar o meu e-mail" da Privacidade.
 
 Fontes Manrope e Inter (SIL Open Font License, textos em `brand/`).

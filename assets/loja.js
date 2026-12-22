@@ -1,13 +1,21 @@
-import { api, reais, el, $, aviso, iconeCategoria } from './comum.js';
+import { api, reais, el, $, iconeCategoria, campoCupom, naCentral } from './comum.js';
 
-let loja = null, filtro = 'todas', logado = false;
+// Loja do site de vendas: mostra o catálogo, monta o carrinho e confere o cupom na central.
+// Comprar leva o carrinho e o cupom para a central (/loja?skills=...&cupom=...), onde a pessoa entra ou cria a conta e paga.
+let loja = null, filtro = 'todas', desconto = null;
 const carrinho = new Set();
+let lojaPronta; const prontaP = new Promise((r) => { lojaPronta = r; });
+const cupom = campoCupom({
+  quandoPronto: prontaP,
+  para: 'skills',
+  corpo: () => ({ skills: [...carrinho] }),
+  aoMudar: (r) => { desconto = r; if (loja) render(); },
+});
 
 function cartaoSkill(s) {
   const noCarrinho = carrinho.has(s.slug);
   let botao;
-  if (s.comprada) botao = el('span', { class: 'tag tenho' }, 'Você já tem');
-  else if (!s.disponivel) botao = el('button', { class: 'btn btn-linha btn-pequeno btn-bloco', type: 'button', disabled: true }, 'Em breve');
+  if (!s.disponivel) botao = el('button', { class: 'btn btn-linha btn-pequeno btn-bloco', type: 'button', disabled: true }, 'Em breve');
   else botao = el('button', {
     class: `btn ${noCarrinho ? 'btn-escuro' : 'btn-linha'} btn-pequeno btn-bloco`, type: 'button', 'aria-pressed': noCarrinho ? 'true' : 'false',
     onclick: () => { noCarrinho ? carrinho.delete(s.slug) : carrinho.add(s.slug); render(); },
@@ -20,7 +28,7 @@ function cartaoSkill(s) {
       loja.niveis?.[s.nivel] ? el('span', { class: 'tag' }, loja.niveis[s.nivel].nome) : null,
       el('span', { class: 'tag' }, loja.categorias[s.categoria]),
       ...s.requer.map((r) => el('span', { class: 'tag' }, `Requer ${r}`)),
-      !s.disponivel && !s.comprada ? el('span', { class: 'tag breve' }, 'Em preparação') : null),
+      !s.disponivel ? el('span', { class: 'tag breve' }, 'Em preparação') : null),
     el('div', { class: 'rodape-cartao' }, botao),
   );
 }
@@ -34,7 +42,8 @@ function cartaoKit(k) {
     el('ul', { class: 'lista-check' }, ...nomes.map((n) => el('li', {}, n))),
     el('div', { class: 'rodape-cartao' },
       k.disponivel
-        ? el('button', { class: 'btn btn-destaque btn-bloco', type: 'button', onclick: () => comprar({ kit: k.slug }) }, 'Comprar kit')
+        // o kit tem preço próprio: a compra é escolhida de novo na loja da central, já com o cupom
+        ? el('a', { class: 'btn btn-destaque btn-bloco', href: `${naCentral('/loja', { cupom: cupom.levar() })}#kits` }, 'Comprar kit')
         : el('button', { class: 'btn btn-linha btn-bloco', type: 'button', disabled: true }, 'Em breve')),
   );
 }
@@ -63,27 +72,28 @@ function render() {
   $('#incluidas-resumo').textContent = `Ver ${inc.length === 1 ? 'a skill incluída' : `as ${inc.length} skills incluídas`}${filtro === 'todas' ? '' : ' nesta área'}`;
   $('#incluidas-caixa').hidden = inc.length === 0;
   $('#incluidas').replaceChildren(...(inc.length ? inc.map(cartaoIncluida) : [el('p', { class: 'mudo' }, 'Nenhuma incluída nesta área.')]));
+  desenharTotal();
+}
+
+let ultimoCarrinho = '';
+function desenharTotal() {
+  if (!loja) return;
   const total = [...carrinho].reduce((t, s) => t + loja.skills.find((x) => x.slug === s).preco, 0);
   $('#carrinho').hidden = carrinho.size === 0;
   $('#carrinho-qtd').textContent = `${carrinho.size} ${carrinho.size === 1 ? 'skill' : 'skills'}`;
-  $('#carrinho-total').textContent = reais(total);
+  const comDesconto = desconto && desconto.subtotalCentavos === total && desconto.totalCentavos != null ? desconto.totalCentavos : null;
+  $('#carrinho-total').replaceChildren(...(comDesconto != null ? [el('s', { class: 'preco-antes' }, reais(total)), ' ', reais(comDesconto)] : [reais(total)]));
+  // carrinho mudou com cupom aplicado: confere de novo (o cupom pode ter valor mínimo)
+  const chave = [...carrinho].sort().join(',');
+  if (chave !== ultimoCarrinho) { ultimoCarrinho = chave; if (cupom.codigo() && carrinho.size) cupom.reaplicar(); }
 }
 
-async function comprar(pedido) {
-  // o cadastro ainda não abriu: quem tenta comprar vai para a lista de espera
-  if (!logado) { location.href = '/comecar'; return; }
-  const btn = $('#pagar'); btn.disabled = true;
-  try {
-    const r = await api('POST', '/api/loja/checkout', pedido);
-    location.href = r.url;
-  } catch (e) { aviso($('#aviso'), 'erro', e.message); btn.disabled = false; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function comprar() {
+  if (!carrinho.size) return;
+  location.href = naCentral('/loja', { skills: [...carrinho].join(','), cupom: cupom.levar() });
 }
 
 async function iniciar() {
-  const q = new URLSearchParams(location.search);
-  if (q.get('compra') === 'ok') aviso($('#aviso'), 'ok', 'Pagamento recebido. As skills aparecem no seu Hatchi em instantes (no Pix, assim que o banco confirmar).');
-  if (q.get('compra') === 'cancelada') aviso($('#aviso'), 'info', 'Compra cancelada. Nada foi cobrado.');
-  logado = false;
   try {
     loja = await api('GET', '/api/loja');
     const niveis = Object.values(loja.niveis || {});
@@ -91,9 +101,14 @@ async function iniciar() {
       $('#niveis').replaceChildren('Preço por complexidade: ', ...niveis.flatMap((n, i) => [i ? ' · ' : '', el('span', {}, `${n.nome} ${reais(n.preco)}`)]));
       $('#niveis').hidden = false;
     }
+    $('#cupom-caixa').prepend(cupom.caixa);
+    // carrinho pedido pelo link (?skills=a,b), como na loja da central
+    const pedidas = (new URLSearchParams(location.search).get('skills') || '').split(',');
+    for (const slug of pedidas) if (loja.skills.some((s) => s.slug === slug && s.disponivel)) carrinho.add(slug);
     render();
-  }
-  catch (e) { $('#lista').replaceChildren(el('p', { class: 'aviso erro' }, e.message)); }
-  $('#pagar').addEventListener('click', () => comprar({ skills: [...carrinho] }));
+    lojaPronta();
+    if (cupom.veioDoLink) $('#cupom-recolhe').open = true;
+  } catch (e) { $('#lista').replaceChildren(el('p', { class: 'aviso erro' }, 'Não deu para carregar as skills agora. Recarregue a página em instantes.')); console.warn('Catálogo indisponível.', e); }
+  $('#pagar').addEventListener('click', comprar);
 }
 iniciar();

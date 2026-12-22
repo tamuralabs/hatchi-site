@@ -235,3 +235,41 @@ fieldset.opcoes { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
 .lista .dica { margin: 12px 0 0; font-size: 14.5px; color: #4F6568; }
 .feito .linha-form, .feito .dica { display: none; }
 .texto { max-width: 720px; padding: 48px 0 96px; } .texto h2 { margin-top: 40px; font-size: 1.5rem; } .texto .lista label { display: block; margin-bottom: 8px; font-weight: 600; } .texto .lista { margin-bottom: 40px; }
+
+/* Vendas abertas: topo com Entrar e teste grátis, rodapé com os documentos, cupom e documentos legais */
+@media (max-width: 520px) { .topo .btn .dias { display: none; } .topo nav { gap: 0; } .topo nav a.link { padding: 10px; } }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 0 2px; }
+.rodape nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
+@media (max-width: 520px) { .rodape nav { margin-inline: -8px; } }
+
+.cupom-recolhe { margin: 0 0 18px; }
+.cupom-loja { max-width: 520px; padding: 18px; border-radius: var(--raio); background: var(--branco); border: 1px solid var(--linha); }
+.cupom-loja > p { margin: 10px 0 0; }
+.cupom-campo label { display: block; margin-bottom: 8px; font-weight: 600; font-size: .95rem; }
+.cupom-linha { display: flex; gap: 8px; }
+.cupom-linha input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid #9DB5B6; border-radius: var(--raio-p); background: var(--branco); color: var(--abismo); font: 600 1rem Manrope, Arial, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+.cupom-linha input::placeholder { color: var(--mudo); opacity: 1; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.cupom-linha input:focus { border-color: var(--abismo); outline: 3px solid var(--aqua-suave); }
+.cupom-linha .btn:disabled { cursor: progress; }
+.cupom-msg { margin: 10px 0 0; font-size: .95rem; font-weight: 600; color: var(--mudo); }
+.cupom-msg:empty { display: none; }
+.cupom-msg.ok { color: var(--ok); }
+.cupom-msg.erro { color: var(--erro); }
+.preco-antes { color: #B9CFCF; }
+
+.texto ul { padding-left: 22px; margin: 0 0 1em; }
+.texto li { margin: 6px 0; }
+.texto h1 { margin-top: 8px; }
+.texto h3 { margin-top: 24px; }
+.texto .tabela { width: 100%; border-collapse: collapse; margin: 0 0 1em; font-size: .95rem; }
+.texto .tabela th, .texto .tabela td { padding: 10px; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
+.texto .tabela th { font-size: .85rem; color: var(--mudo); }
+@media (max-width: 640px) {
+  .texto .tabela thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .texto .tabela, .texto .tabela tbody, .texto .tabela tr, .texto .tabela td { display: block; width: 100%; }
+  .texto .tabela tr { padding: 10px 0; border-bottom: 1px solid var(--linha); }
+  .texto .tabela td { padding: 3px 0; border: 0; }
+  .texto .tabela td::before { content: attr(data-rotulo); display: block; font-size: .78rem; font-weight: 600; color: var(--mudo); text-transform: uppercase; letter-spacing: .04em; }
+}
+.texto a { color: var(--mare); text-underline-offset: 3px; }
+.cupom-recolhe:not([open]) > .cupom-loja, details.cupom:not([open]) > .cupom-corpo { display: none; }

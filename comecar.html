@@ -1,35 +1,40 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-central="https://central.hatchi.com.br">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://lista.hatchi.com.br; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://lista.hatchi.com.br https://central.hatchi.com.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Em breve · Hatchi</title>
+<title>Começar · Hatchi</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F1F7F6">
 <link rel="icon" href="/brand/hatchi-simbolo-abismo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/estilo.css">
+<script src="/assets/ir-comecar.js"></script>
+<meta http-equiv="refresh" content="2; url=https://central.hatchi.com.br/comecar">
 </head>
 <body>
 <header class="topo">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Hatchi, início"><img class="horizontal" src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="131" height="28"><img class="simbolo" src="/brand/hatchi-simbolo-abismo.svg" alt="Hatchi" width="27" height="28"></a>
-    <nav aria-label="Principal"><a class="link" href="/loja">Skills</a></nav>
+    <nav aria-label="Principal">
+      <a class="link some-celular" href="/loja">Skills</a>
+      <a class="link" href="https://central.hatchi.com.br/entrar">Entrar</a>
+      <a class="btn btn-escuro btn-pequeno" href="https://central.hatchi.com.br/comecar"><span>Testar <span class="dias">7 dias </span>grátis</span></a>
+    </nav>
   </div>
 </header>
 <main class="painel com-tako-acima">
   <img src="/img/polvo-640.webp" alt="" width="640" height="542">
-  <h1>O cadastro abre em breve</h1>
-  <p class="mudo">Deixe o seu e-mail e você recebe o aviso quando puder criar a conta e conectar as suas IAs.</p>
-  <form class="lista" data-lista="comecar" novalidate>
-      <div class="linha-form"><input id="email-comecar" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required maxlength="254" aria-describedby="recado-comecar">
-      <button class="btn btn-destaque" type="submit">Quero acesso</button></div>
-      <input class="mel" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="recado" id="recado-comecar" role="status"></p>
-      <p class="dica">O cadastro abre em breve e você recebe o aviso por e-mail. Sem cartão. <a href="/privacidade">Privacidade</a></p>
-    </form>
-  <a class="btn btn-linha btn-bloco mt-16" href="/">Conhecer o Hatchi</a>
+  <h1>Abrindo o cadastro</h1>
+  <p class="mudo">O cadastro, a assinatura com 7 dias grátis e o servidor ficam na central do Hatchi.</p>
+  <a class="btn btn-escuro btn-bloco" href="https://central.hatchi.com.br/comecar">Continuar para o cadastro</a>
 </main>
-<script type="module" src="/assets/lista.js"></script>
+<footer class="rodape">
+  <div class="wrap">
+    <img src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="94" height="20">
+    <nav aria-label="Rodapé"><a href="/loja">Skills</a><a href="/termos">Termos</a><a href="/licenca">Licença</a><a href="/privacidade">Privacidade</a><a href="https://central.hatchi.com.br/entrar">Entrar</a></nav>
+    <span>Hatchi é um produto da Tamura Labs.</span>
+  </div>
+</footer>
 </body>
 </html>

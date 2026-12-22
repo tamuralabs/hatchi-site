@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-central="https://central.hatchi.com.br">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://lista.hatchi.com.br; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://lista.hatchi.com.br https://central.hatchi.com.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Privacidade · Hatchi</title>
+<title>Política de Privacidade · Hatchi</title>
+<link rel="canonical" href="https://hatchi.com.br/privacidade">
 <meta name="theme-color" content="#F1F7F6">
 <link rel="icon" href="/brand/hatchi-simbolo-abismo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/estilo.css">
@@ -13,28 +14,93 @@
 <header class="topo">
   <div class="wrap">
     <a class="logo" href="/" aria-label="Hatchi, início"><img class="horizontal" src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="131" height="28"><img class="simbolo" src="/brand/hatchi-simbolo-abismo.svg" alt="Hatchi" width="27" height="28"></a>
-    <nav aria-label="Principal"><a class="link" href="/loja">Skills</a></nav>
+    <nav aria-label="Principal">
+      <a class="link some-celular" href="/loja">Skills</a>
+      <a class="link" href="https://central.hatchi.com.br/entrar">Entrar</a>
+      <a class="btn btn-escuro btn-pequeno" href="https://central.hatchi.com.br/comecar"><span>Testar <span class="dias">7 dias </span>grátis</span></a>
+    </nav>
   </div>
 </header>
 <main class="texto wrap">
-  <h1>Privacidade</h1>
-  <p>Esta página explica o que o site do Hatchi faz com os seus dados. O responsável é a Tamura Labs.</p>
-  <h2>O que guardamos</h2>
-  <p>Quando você entra na lista de acesso, guardamos o seu e-mail, a data e em qual formulário do site você se cadastrou. Este site não usa cookies de anúncio nem de análise.</p>
-  <h2>Para que usamos</h2>
-  <p>Para avisar você sobre a abertura do cadastro do Hatchi. Não vendemos o seu e-mail nem o usamos para outra finalidade.</p>
-  <h2>Onde fica e por quanto tempo</h2>
-  <p>A lista fica num banco de dados da Cloudflare, que pode processar os dados fora do Brasil. O seu e-mail é apagado quando você pede.</p>
-  <h2>Apagar o meu e-mail</h2>
-  <form class="lista" data-lista="sair" novalidate>
-    <label for="email-sair">E-mail que você cadastrou</label>
-    <div class="linha-form"><input id="email-sair" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="recado-sair">
-    <button class="btn btn-destaque" type="submit">Apagar</button></div>
-    <input class="mel" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="recado" id="recado-sair" role="status"></p>
-  </form>
-  <p class="mudo pequeno">Atualizado em 16/12/2026.</p>
+<!-- central:privacidade -->
+<p class="mudo pequeno">Versão de 22/12/2026</p>
+<h1>Política de Privacidade</h1>
+<p>Esta política explica quais dados pessoais a central do Hatchi trata, para quê e quais são os seus direitos pela Lei Geral de Proteção de Dados (Lei 13.709/2018). A controladora é Tamura Labs. Contato do encarregado de dados: <a href="mailto:contato@hatchi.com.br">contato@hatchi.com.br</a>.</p>
+
+<h2>1. Duas partes diferentes</h2>
+<ul>
+<li><strong>Central do Hatchi</strong> (este site e central.hatchi.com.br): cadastro, assinatura, compras e licença. Aqui nós somos os controladores dos dados.</li>
+<li><strong>O seu Hatchi</strong>, instalado no seu servidor: conversas, arquivos, memórias, equipe e integrações. Esses dados ficam no seu servidor e a central não recebe nenhum deles. Para eles, a controladora é a sua empresa.</li>
+</ul>
+
+<h2>2. O que a central guarda e para quê</h2>
+<table class="tabela">
+<thead><tr><th>Dado</th><th>Para quê</th><th>Base legal</th></tr></thead>
+<tbody>
+<tr><td data-rotulo="Dado">Nome, e-mail e senha (guardada cifrada)</td><td data-rotulo="Para quê">Criar e proteger a sua conta</td><td data-rotulo="Base legal">Execução de contrato</td></tr>
+<tr><td data-rotulo="Dado">Assinatura, compras e cupons</td><td data-rotulo="Para quê">Cobrar, liberar skills, emitir nota e atender pedidos de reembolso</td><td data-rotulo="Base legal">Execução de contrato e obrigação legal</td></tr>
+<tr><td data-rotulo="Dado">Aceite destes documentos (versão e data)</td><td data-rotulo="Para quê">Provar o que foi combinado</td><td data-rotulo="Base legal">Exercício regular de direitos</td></tr>
+<tr><td data-rotulo="Dado">Instalação: endereço, versão, código do servidor e último contato</td><td data-rotulo="Para quê">Conferir a licença e entregar atualizações</td><td data-rotulo="Base legal">Execução de contrato</td></tr>
+<tr><td data-rotulo="Dado">Conexão com o provedor do servidor (cifrada)</td><td data-rotulo="Para quê">Contratar e configurar a VPS quando você pede</td><td data-rotulo="Base legal">Execução de contrato</td></tr>
+<tr><td data-rotulo="Dado">Registros de acesso (data, hora e IP)</td><td data-rotulo="Para quê">Segurança e cumprimento do Marco Civil da Internet</td><td data-rotulo="Base legal">Obrigação legal</td></tr>
+</tbody>
+</table>
+<p>Os dados de cartão são digitados direto na Stripe e não passam pela central.</p>
+
+<h2>3. Com quem compartilhamos</h2>
+<ul>
+<li>Stripe: pagamentos e cobrança.</li>
+<li>Hostinger (ou o provedor que você escolher): contratação e configuração do seu servidor, quando você pede.</li>
+<li>Cloudflare: endereço do seu Hatchi e proteção do site.</li>
+<li>Resend: envio de e-mails da conta (por exemplo, nova senha).</li>
+</ul>
+<p>Alguns desses serviços tratam dados fora do Brasil, com as garantias do art. 33 da LGPD. Não vendemos dados pessoais.</p>
+
+<h2>4. Por quanto tempo</h2>
+<ul>
+<li>Dados da conta: enquanto ela existir. Depois do pedido de exclusão, apagamos em até 30 dias, salvo o que a lei manda guardar.</li>
+<li>Dados de cobrança e notas: 5 anos, pela legislação fiscal.</li>
+<li>Registros de acesso: 6 meses, pelo Marco Civil da Internet.</li>
+</ul>
+
+<h2>5. Cookies</h2>
+<p>A central usa um único cookie, necessário para manter você conectado. Não usamos cookies de anúncio nem de análise.</p>
+
+<h2>6. Seus direitos</h2>
+<p>Você pode pedir a qualquer momento: confirmação de que tratamos seus dados, acesso, correção, portabilidade, informação sobre compartilhamento, exclusão dos dados tratados com o seu consentimento e revisão de decisões automatizadas. Escreva para <a href="mailto:contato@hatchi.com.br">contato@hatchi.com.br</a>. Respondemos em até 15 dias. Você também pode reclamar na Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+<h2>7. Segurança</h2>
+<p>Usamos conexão cifrada, senhas guardadas com algoritmo próprio para isso, chaves de provedores cifradas e acesso restrito. Se acontecer um incidente que possa trazer risco a você, avisamos você e a ANPD, como manda a lei.</p>
+
+<h2>8. Mudanças</h2>
+<p>Se esta política mudar, avisamos por e-mail e mostramos a versão nova aqui, com a data.</p>
+<!-- /central:privacidade -->
+
+<h2>9. Lista de espera do site</h2>
+<p>Antes de as vendas abrirem, o site hatchi.com.br recebeu e-mails para uma lista de espera. Para quem entrou nela, vale o que segue.</p>
+<h3>O que guardamos</h3>
+<p>O seu e-mail, a data e em qual formulário do site você se cadastrou. Este site não usa cookies de anúncio nem de análise.</p>
+<h3>Para que usamos</h3>
+<p>Para avisar você sobre a abertura do cadastro do Hatchi. Não vendemos o seu e-mail nem o usamos para outra finalidade. A base legal é o seu consentimento, que você retira quando quiser apagando o e-mail abaixo.</p>
+<h3>Onde fica e por quanto tempo</h3>
+<p>A lista fica num banco de dados da Cloudflare, que pode processar os dados fora do Brasil. O seu e-mail é apagado quando você pede.</p>
+<h3>Apagar o meu e-mail</h3>
+<form class="lista" data-lista="sair" novalidate>
+  <label for="email-sair">E-mail que você cadastrou</label>
+  <div class="linha-form"><input id="email-sair" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" aria-describedby="recado-sair">
+  <button class="btn btn-destaque" type="submit">Apagar</button></div>
+  <input class="mel" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="recado" id="recado-sair" role="status"></p>
+</form>
+<p class="mudo pequeno">Lista de espera: texto de 16/12/2026, juntado a esta política em 22/12/2026.</p>
 </main>
+<footer class="rodape">
+  <div class="wrap">
+    <img src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="94" height="20">
+    <nav aria-label="Rodapé"><a href="/loja">Skills</a><a href="/termos">Termos</a><a href="/licenca">Licença</a><a href="/privacidade">Privacidade</a><a href="https://central.hatchi.com.br/entrar">Entrar</a></nav>
+    <span>Hatchi é um produto da Tamura Labs.</span>
+  </div>
+</footer>
 <script type="module" src="/assets/lista.js"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-central="https://central.hatchi.com.br">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://lista.hatchi.com.br; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://lista.hatchi.com.br https://central.hatchi.com.br; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hatchi · O sistema operacional das suas IAs</title>
 <meta name="description" content="Conecte suas contas de Claude, ChatGPT e Gemini num lugar só. Troque de IA no meio da conversa sem perder o contexto, com cada projeto separado.">
@@ -24,27 +24,27 @@
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header class="topo">
-  <a class="logo" href="/" aria-label="Hatchi, início"><img src="/brand/hatchi-horizontal.svg" alt="" width="122" height="26"></a>
+  <a class="logo" href="/" aria-label="Hatchi, início"><img class="horizontal" src="/brand/hatchi-horizontal.svg" alt="" width="122" height="26"><img class="simbolo" src="/brand/hatchi-simbolo-abismo.svg" alt="" width="25" height="26"></a>
   <nav class="menu" aria-label="Principal">
     <a href="#troca">Troca de IA</a>
     <a href="#projetos">Projetos</a>
     <a href="#preco">Preço</a>
     <a href="#duvidas">Dúvidas</a>
   </nav>
-  <a class="btn escuro" href="#acesso">Quero acesso</a>
+  <div class="acoes-topo">
+    <a class="entrar" href="https://central.hatchi.com.br/entrar">Entrar</a>
+    <a class="btn escuro" href="https://central.hatchi.com.br/comecar" data-comecar><span>Testar <span class="dias">7 dias </span>grátis</span></a>
+  </div>
 </header>
 
 <main id="conteudo">
   <section class="hero">
     <h1><span>Todas as suas IAs.</span> <span class="l2">Um sistema só.</span></h1>
     <p class="sub">O Hatchi é o sistema operacional das suas IAs. Conecte Claude, ChatGPT e Gemini e troque de um para outro no meio da conversa, sem perder o contexto.</p>
-    <form class="lista" data-lista="topo" novalidate>
-      <div class="linha-form"><input id="email-topo" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required maxlength="254" aria-describedby="recado-topo">
-      <button class="btn escuro" type="submit">Quero acesso</button></div>
-      <input class="mel" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="recado" id="recado-topo" role="status"></p>
-      <p class="dica">O cadastro abre em breve e você recebe o aviso por e-mail. Sem cartão. <a href="/privacidade">Privacidade</a></p>
-    </form>
+    <div class="cta">
+      <div class="botoes"><a class="btn escuro" href="https://central.hatchi.com.br/comecar" data-comecar>Testar 7 dias grátis</a><a class="btn claro" href="/loja">Ver skills</a></div>
+      <p class="dica">O cartão é pedido na página segura da Stripe e a primeira cobrança só vem depois dos 7 dias. Cancelando antes, nada é cobrado.</p>
+    </div>
 
     <div class="palco" id="palco">
       <ul class="sr">
@@ -146,7 +146,7 @@
   <section class="secao" id="preco">
     <div class="titulo"><h2>Quanto custa</h2><p>Uma mensalidade do Hatchi. O servidor e as IAs ficam nas suas contas, cobrados por quem entrega.</p></div>
     <div class="precos">
-      <div class="plano"><h3>Plano Hatchi</h3><p class="valor"><span id="preco-plano">R$&nbsp;389,90</span> <small>por mês</small></p>
+      <div class="plano"><h3>Plano Hatchi</h3><span class="selo-teste">7 dias grátis</span><p class="valor"><span id="preco-plano">R$&nbsp;389,90</span> <small>por mês</small></p>
         <p>Contas de IA, projetos, memória, conectores, rotinas e atualizações. Cancele quando quiser.</p></div>
       <div><h3>Servidor (VPS)</h3><p class="valor">Tabela <small>da Hostinger</small></p>
         <p>Plano KVM 2 ou maior, cobrado direto por ela. O preço aparece antes de você confirmar.</p></div>
@@ -154,6 +154,13 @@
         <p>Use as assinaturas que você já tem. O Hatchi não cobra nada por cima delas.</p></div>
     </div>
     <p class="nota">Opcional: <a href="/loja">skills</a>, métodos prontos para as IAs seguirem. Compra única de R$&nbsp;9,90, R$&nbsp;15,90 ou R$&nbsp;29,90, conforme a complexidade, e kits com desconto.</p>
+    <details class="cupom" id="cupom-inicio">
+      <summary>Tem um cupom?</summary>
+      <div class="cupom-corpo">
+        <div id="cupom-caixa"></div>
+        <a class="btn escuro" id="cupom-seguir" href="https://central.hatchi.com.br/comecar" data-comecar>Testar 7 dias grátis</a>
+      </div>
+    </details>
   </section>
 
   <section class="secao duvidas" id="duvidas">
@@ -166,29 +173,27 @@
       <details><summary>Preciso entender de programação ou de servidor?</summary><p>Não. O Hatchi instala tudo e mostra o andamento. Você confirma o preço do servidor e conecta as suas contas.</p></details>
       <details><summary>Onde ficam as minhas senhas e chaves?</summary><p>No seu servidor. As IAs usam as chaves sem ver o valor: ele é trocado fora da conversa.</p></details>
       <details><summary>O que acontece se eu cancelar?</summary><p>O servidor continua seu na Hostinger, com os arquivos. Se quiser, desinstale o Hatchi.</p></details>
-      <details><summary>Quando posso começar?</summary><p>O cadastro ainda não está aberto. Deixe o seu e-mail e você recebe o aviso assim que abrir.</p></details>
+      <details><summary>Quando posso começar?</summary><p>Agora, com 7 dias grátis. O cartão é pedido na página segura da Stripe e a primeira cobrança só vem depois do teste. Cancelando antes, nada é cobrado.</p></details>
+      <details><summary>Como uso um cupom?</summary><p>Abra "Tem um cupom?", na seção de preço, e digite o código. O desconto aparece antes de você pagar e segue com você para o cadastro. Nas skills, o cupom fica na loja.</p></details>
+      <details><summary>Alguém pode copiar o meu Hatchi?</summary><p>Não. O Hatchi é um programa fechado, licenciado por assinatura, e cada skill leva a marca da sua conta. A <a href="/licenca">Licença de Uso</a> proíbe copiar o sistema ou usar IA para reproduzi-lo.</p></details>
     </div>
   </section>
 
   <section class="secao" id="acesso">
     <div class="final">
       <h2>Pare de explicar tudo <br>de novo para cada IA.</h2>
-      <p class="apoio">Entre na lista e receba o aviso quando o cadastro abrir.</p>
-      <form class="lista" data-lista="final" novalidate>
-      <div class="linha-form"><input id="email-final" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required maxlength="254" aria-describedby="recado-final">
-      <button class="btn aqua" type="submit">Quero acesso</button></div>
-      <input class="mel" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="recado" id="recado-final" role="status"></p>
-      <p class="dica">O cadastro abre em breve e você recebe o aviso por e-mail. Sem cartão. <a href="/privacidade">Privacidade</a></p>
-    </form>
+      <p class="apoio">Conecte as suas IAs hoje, num servidor que fica no seu nome.</p>
+      <div class="cta">
+        <div class="botoes"><a class="btn aqua" href="https://central.hatchi.com.br/comecar" data-comecar>Testar 7 dias grátis</a><a class="btn linha-clara" href="/loja">Ver skills</a></div>
+        <p class="dica">O cartão é pedido na página segura da Stripe e a primeira cobrança só vem depois dos 7 dias. Cancelando antes, nada é cobrado.</p>
+      </div>
       <img src="/img/polvo-640.webp" srcset="/img/polvo-640.webp 640w, /img/polvo-1120.webp 1120w" sizes="380px" alt="" width="640" height="542" loading="lazy">
     </div>
   </section>
 </main>
 
-<footer class="rodape"><img src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="98" height="21"><nav aria-label="Rodapé"><a href="/loja">Skills</a><a href="/privacidade">Privacidade</a></nav><span>Hatchi é um produto da Tamura Labs.</span></footer>
+<footer class="rodape"><img src="/brand/hatchi-horizontal.svg" alt="Hatchi" width="98" height="21"><nav aria-label="Rodapé"><a href="/loja">Skills</a><a href="/termos">Termos</a><a href="/licenca">Licença</a><a href="/privacidade">Privacidade</a><a href="https://central.hatchi.com.br/entrar">Entrar</a></nav><span>Hatchi é um produto da Tamura Labs.</span></footer>
 <script type="module" src="/assets/anel.js"></script>
-<script type="module" src="/assets/lista.js"></script>
 <script type="module" src="/assets/inicio.js"></script>
 </body>
 </html>
