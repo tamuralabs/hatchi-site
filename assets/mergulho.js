@@ -21,7 +21,7 @@ $$('.gigante').forEach((t, i) => { if (mexe()) { t.classList.add('espera'); i ? 
 
 /* ---------- Peças: nadam entre as seções e empilham no fundo ---------- */
 const camada = $('#pecas'), agua = $('.agua'), leito = $('#leito');
-const MARCAS = { claude: '#C15F3C', openai: '#111', gmail: '#EA4335', gagenda: '#3B78E7', drive: '#188038', github: '#181717', notion: '#111', canva: '#00A3B4', stripe: '#635BFF', figma: '#E04A1B', shopify: '#5E8E3E', supabase: '#249361', linear: '#5E6AD2' };
+const MARCAS = ['claude', 'openai', 'gmail', 'gagenda', 'drive', 'github', 'notion', 'canva', 'stripe', 'figma', 'shopify', 'supabase', 'linear'];
 const APPS = ['chats', 'arquivos', 'rotinas', 'agenda', 'tarefas', 'memorias', 'integracoes', 'quadros'];
 const EXTRAS = ['canva', 'stripe', 'figma', 'shopify', 'supabase', 'linear'];
 // Posições em % da caixa de referência de cada seção: [x, y]
@@ -30,7 +30,7 @@ const LUGAR = {
     m: { claude: [10, -97], openai: [30, -103], gmail: [50, -96], gagenda: [70, -102], drive: [90, -99], chats: [90, 6], arquivos: [70, 17], agenda: [92, 27], rotinas: [6, 101], quadros: [30, 105], tarefas: [58, 104], memorias: [82, 103], integracoes: [105, 90], github: [44, 113], notion: [16, 114] } },
   traga: { em: '#traga', d: { chats: [66, 18], arquivos: [80, 10], rotinas: [92, 24], agenda: [77, 31], tarefas: [3, 86], memorias: [97, 86], integracoes: [88, 95], quadros: [12, 97] },
     m: { chats: [86, 5], arquivos: [70, 4], rotinas: [9, 5], agenda: [28, 3], tarefas: [9, 79], memorias: [91, 79], integracoes: [22, 98], quadros: [80, 99] } },
-  pedido: { em: '#pedido-preso', d: { chats: [66, 15], rotinas: [80, 9], claude: [73, 24], openai: [88, 22], gmail: [95, 40], gagenda: [4, 42], notion: [11, 34], quadros: [93, 88], memorias: [3, 90] },
+  pedido: { em: '#pedido-preso', d: { memorias: [51, 7], chats: [61, 17], claude: [71, 7], rotinas: [81, 17], openai: [91, 8], gmail: [96, 36], gagenda: [4, 47], notion: [11, 36], quadros: [88, 27] },
     m: { claude: [90, 1], openai: [74, -2], gmail: [92, 99], gagenda: [74, 101] } },
   troca: { em: '#troca', d: { claude: [76, 14], openai: [87, 22], memorias: [94, 10], arquivos: [66, 7], drive: [96, 90], github: [86, 95], notion: [4, 94] }, m: { claude: [90, 3], openai: [72, 2], memorias: [88, 98] } },
   apps: { em: '#apps', d: { claude: [80, 9], openai: [91, 15], gmail: [73, 17], gagenda: [96, 5], drive: [3.5, 60], github: [96.5, 62], notion: [86, 22] }, m: { claude: [90, 2.5], openai: [73, 2], gmail: [10, 97.5], drive: [28, 98], github: [72, 98], notion: [90, 97.5] } },
@@ -41,9 +41,9 @@ const LUGAR = {
 };
 const pecas = [];
 const criar = (id, extra) => {
-  const el = document.createElement('div'), marca = id in MARCAS;
-  el.className = `peca ${marca ? 'marca' : 'c-' + id}`; if (marca) el.style.setProperty('--c', MARCAS[id]);
-  el.innerHTML = `<svg class="ic ${marca ? 'm' : ''}"><use href="#${marca ? 'm' : 'i'}-${id}"/></svg>`;
+  const el = document.createElement('div'), marca = MARCAS.includes(id);
+  el.className = `peca ${marca ? 'marca' : 'c-' + id}`;
+  el.innerHTML = marca ? `<img src="/img/marcas/${id}.svg" alt="" draggable="false">` : `<svg class="ic"><use href="#i-${id}"/></svg>`;
   camada.append(el);
   const n = pecas.length, p = { id, el, extra, n, x: -200, y: -200, vx: 0, vy: 0, g: (n * 47 % 30) - 15, vg: 0, e: 1, ee: 1, fase: n * 1.7, atraso: 0, solta: 0, nasceu: false };
   pecas.push(p); el._p = p; return p;
@@ -57,7 +57,7 @@ let calma = 0, marco = 0;
 let lado = 66, larg = innerWidth, secoes = [], secao = '', tempo = 0, quieto = 0, ligado = false;
 const ponteiro = { x: -9999, y: -9999, t: 0, ativo: false };
 const medir = () => {
-  larg = agua.clientWidth; lado = pecas[0].el.offsetWidth;
+  larg = agua.clientWidth; lado = pecas[0].el.offsetWidth / 2; // a peça é desenhada no dobro e reduzida ao pintar
   const topo = agua.getBoundingClientRect().top;
   secoes = $$('[data-secao]').map((s) => { const r = s.getBoundingClientRect(); return { id: s.dataset.secao, el: s, a: r.top - topo, b: r.bottom - topo }; });
 };
@@ -159,7 +159,7 @@ const passo = (dt) => {
   if (!fundo || forca > 90) quieto = 0;
   else if (calma - marco > .5) { marco = calma; let maior = 0; for (const p of vivas) { maior = Math.max(maior, Math.hypot(p.x - (p.mx ?? 1e6), p.y - p.my)); p.mx = p.x; p.my = p.y; } quieto = maior < 1.5 ? 60 : 0; }
 };
-const pintar = () => { for (const p of pecas) p.el.style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0) rotate(${p.g.toFixed(1)}deg) scale(${p.e.toFixed(3)})`; };
+const pintar = () => { for (const p of pecas) p.el.style.transform = `translate3d(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px,0) rotate(${p.g.toFixed(1)}deg) scale(${(p.e / 2).toFixed(4)})`; };
 // Sem movimento: cada peça já aparece no lugar da seção
 const parar = () => {
   const s = secaoAtual(); if (s !== secao) entrarNa(s);
@@ -315,15 +315,22 @@ const dia = (q) => { // q de 0 a 3
 };
 const passoFone = () => fones[1].offsetLeft - fones[0].offsetLeft;
 leque.addEventListener('scroll', () => { if (cel.matches) dia(leque.scrollLeft / passoFone()); }, { passive: true });
-horas.forEach((b, k) => b.addEventListener('click', () => { const modo = mexe() ? 'smooth' : 'auto'; if (cel.matches) leque.scrollTo({ left: k * passoFone(), behavior: modo }); else { const r = secDia.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (.06 + k / 3 * .88), behavior: modo }); } }));
+horas.forEach((b, k) => b.addEventListener('click', () => { const modo = mexe() ? 'smooth' : 'auto'; if (cel.matches) leque.scrollTo({ left: k * passoFone(), behavior: modo }); else { const r = secDia.getBoundingClientRect(); const c = cenas[1]; scrollTo({ top: scrollY + r.top + c.cima - c.topo + (r.height - c.cima - c.baixo - c.alt) * (.06 + k / 3 * .88), behavior: modo }); } }));
 
 /* ---------- Frase ---------- */
 const frase = $('#palavras'); frase.innerHTML = frase.textContent.split(' ').map((w) => `<span>${w}</span>`).join(' '); const palavras = $$('span', frase);
 
+// Cena presa: para no meio da tela. A altura do quadro vem do conteúdo, sem sobra em cima nem embaixo
+const cenas = [$('#pedido'), secDia].map((sec) => ({ sec, quadro: $('.preso', sec), topo: 0, alt: 0, cima: 0, baixo: 0 }));
+const medirCenas = () => cenas.forEach((c) => {
+  const e = getComputedStyle(c.sec); c.alt = c.quadro.offsetHeight; c.cima = parseFloat(e.paddingTop); c.baixo = parseFloat(e.paddingBottom); c.topo = Math.max(16, (innerHeight - c.alt) / 2);
+  c.sec.style.setProperty('--alt', `${c.alt}px`); c.sec.style.setProperty('--topo', `${c.topo}px`);
+});
+const andar = (c, r) => lim((c.topo - c.cima - r.top) / Math.max(1, r.height - c.cima - c.baixo - c.alt));
 const rolar = () => {
   const vh = innerHeight;
-  if (preso.matches && mexe()) { const r = $('#pedido').getBoundingClientRect(); if (r.top < vh && r.bottom > -vh) montar(lim(-r.top / (r.height - vh) * 1.12)); }
-  if (!cel.matches) { const r = secDia.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) dia((lim(-r.top / (r.height - vh)) - .06) / .88 * 3); }
+  if (preso.matches && mexe()) { const r = $('#pedido').getBoundingClientRect(); if (r.top < vh && r.bottom > -vh) montar(lim(andar(cenas[0], r) * 1.12)); }
+  if (!cel.matches) { const r = secDia.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) dia((andar(cenas[1], r) - .06) / .88 * 3); }
   const f = frase.getBoundingClientRect(); if (f.top < vh && f.bottom > -200) { const q = mexe() ? lim((vh * .82 - f.top) / (f.height + vh * .28)) : 1; palavras.forEach((w, i) => w.classList.toggle('acesa', i < q * palavras.length)); }
   cenaAbertura(); if (!mexe()) parar(); else if (secao !== 'fundo' || quieto < 60 || secaoAtual() !== secao) acordar();
 };
@@ -348,10 +355,11 @@ $('#pausar').addEventListener('click', (e) => {
   if (pausado) { $$('.espera').forEach((x) => x.classList.remove('espera')); montar(1); }
   rolar();
 });
-const refazer = () => { medir(); secao = ''; cena = -1; if (cel.matches) dia(leque.scrollLeft / passoFone()); else dia(0); if (!preso.matches && pAtual >= 1 || !mexe()) montar(1); rolar(); };
+const refazer = () => { medirCenas(); medir(); secao = ''; cena = -1; if (cel.matches) dia(leque.scrollLeft / passoFone()); else dia(0); if (!preso.matches && pAtual >= 1 || !mexe()) montar(1); rolar(); };
 let larguraAntes = innerWidth; addEventListener('resize', () => { if (innerWidth !== larguraAntes || !cel.matches) { larguraAntes = innerWidth; refazer(); } });
 new ResizeObserver(medir).observe(agua);
 menos.addEventListener('change', refazer); document.addEventListener('visibilitychange', () => { ultimo = performance.now(); if (!document.hidden) rolar(); });
-montar(mexe() ? 0 : 1); refazer(); document.fonts?.ready.then(() => { medir(); });
+montar(mexe() ? 0 : 1); refazer(); document.fonts?.ready.then(() => { medirCenas(); medir(); });
+cenas.forEach((c) => new ResizeObserver(() => { if (c.quadro.offsetHeight !== c.alt) { medirCenas(); rolar(); } }).observe(c.quadro));
 window.__h = { pecas, secao: () => secao, ligado: () => ligado };
 })();
